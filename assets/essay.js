@@ -19,7 +19,7 @@
     var re = new RegExp("\\b" + p.replace(/ /g, "\\s+") + "\\b", "g");
     return (text.match(re) || []).length;
   }
-  function clamp(x) { return Math.max(3.5, Math.min(7.5, Math.round(x * 2) / 2)); }
+  function clamp(x) { return Math.max(1, Math.min(9, Math.round(x * 2) / 2)); }
   function overallBand(a) {
     var avg = a.reduce(function (s, x) { return s + x; }, 0) / a.length;
     var f = Math.floor(avg), r = avg - f;
@@ -41,29 +41,33 @@
     var good = [];
 
     /* Task response */
-    var tr = n >= 280 ? 6.5 : n >= 250 ? 6 : n >= 200 ? 5.5 : n >= 150 ? 5 : 4;
+    var tr = n >= 250 ? 6 : n >= 200 ? 5.5 : n >= 150 ? 5 : n >= 100 ? 4 : n >= 50 ? 3 : n >= 20 ? 2 : 1;
     if (n < 250) tips.tr.push("Your essay has " + n + " words. IELTS asks for at least 250, and short essays lose marks for Task Response.");
-    var hasOpinion = OPINION.some(function (p) { return countPhrase(low, p) > 0; });
+    var hasOpinion = OPINION.some(function (p) { return countPhrase(low, p) > 0; }) || /\bi (firmly|strongly|really|personally|fully|partly|completely) (believe|think|agree|disagree|feel)\b/.test(low);
     var hasConcl = CONCL.some(function (p) { return countPhrase(low, p) > 0; });
     var askOpinion = /opinion|agree|disagree|extent|positive or negative|outweigh/i.test(prompt);
     if (askOpinion && !hasOpinion) { tr -= 0.5; tips.tr.push("The question asks for your view, but I could not find a clear opinion phrase such as \"I believe\" or \"In my opinion\". State your position in the introduction."); }
     else if (hasOpinion) good.push("Your opinion is stated clearly.");
     if (!hasConcl) { tr -= 0.5; tips.tr.push("Add a conclusion that starts with \"In conclusion\" or \"To sum up\" and repeats your position in new words."); }
-    var pw = words(prompt).filter(function (x) { return x.length >= 5 && STOP.indexOf(x) < 0; });
+    var INSTR = ["extent", "agree", "disagree", "discuss", "opinion", "views", "advantages", "disadvantages", "outweigh", "believe", "think", "people", "others", "happening", "positive", "negative", "development", "should", "would"];
+    var pw = words(prompt).filter(function (x) { return x.length >= 5 && STOP.indexOf(x) < 0 && INSTR.indexOf(x) < 0; });
     var uniqPw = pw.filter(function (x, i) { return pw.indexOf(x) === i; });
     var covered = uniqPw.filter(function (x) { return w.indexOf(x) >= 0 || w.indexOf(x.replace(/s$/, "")) >= 0; }).length;
     if (uniqPw.length && covered / uniqPw.length < 0.3) { tr -= 1; tips.tr.push("Your essay mentions few of the main ideas from the question. Check that you answer this exact question, not a similar topic."); }
-    if (n >= 280 && paras.length >= 4 && hasConcl && (hasOpinion || !askOpinion)) tr += 0.5;
+    var coverage = uniqPw.length ? covered / uniqPw.length : 1;
+    if (n >= 250 && paras.length >= 4 && hasConcl && (hasOpinion || !askOpinion)) { tr += 1; if (coverage >= 0.5) tr += 0.5; if (n >= 270 && n <= 380 && coverage >= 0.65 && paras.length <= 6) tr += 1; }
+    if (n > 450) { tr -= 0.5; tips.tr.push("Your essay is very long (" + n + " words). In 40 minutes, 260 to 320 well-planned words usually score better than a long essay."); }
     tr = clamp(tr);
 
     /* Coherence and cohesion */
-    var cc = paras.length >= 4 && paras.length <= 6 ? 6 : paras.length >= 3 ? 5.5 : paras.length === 2 ? 5 : 4;
+    var cc = paras.length >= 4 && paras.length <= 6 ? 6 : paras.length >= 3 ? 5.5 : paras.length === 2 ? 4.5 : 3.5;
     if (paras.length < 4) tips.cc.push("I found " + paras.length + " paragraph" + (paras.length === 1 ? "" : "s") + ". Use 4 or 5: introduction, two or three body paragraphs, conclusion. Leave an empty line between paragraphs.");
     if (paras.length > 6) tips.cc.push("You have " + paras.length + " paragraphs. Some are probably too short. Join related ideas into 2 or 3 strong body paragraphs.");
     var used = {}, totalLinks = 0;
     LINKERS.forEach(function (p) { var c = countPhrase(low, p); if (c) { used[p] = c; totalLinks += c; } });
     var distinct = Object.keys(used).length;
-    if (distinct >= 7) { cc += 1; good.push("You use a good range of linking words (" + distinct + " different ones)."); }
+    if (distinct >= 10 && paras.length >= 4) { cc += 2; good.push("You use a wide range of linking words (" + distinct + " different ones)."); }
+    else if (distinct >= 7) { cc += 1; good.push("You use a good range of linking words (" + distinct + " different ones)."); }
     else if (distinct >= 4) cc += 0.5;
     else tips.cc.push("You use only " + distinct + " different linking word" + (distinct === 1 ? "" : "s") + ". Try \"On the other hand\", \"As a result\", \"For instance\" or \"Nevertheless\".");
     var over = Object.keys(used).filter(function (k) { return used[k] > 3 && ["because", "while", "such as", "since"].indexOf(k) < 0; });
@@ -75,9 +79,10 @@
     var content = w.filter(function (x) { return STOP.indexOf(x) < 0 && x.length > 2; });
     var sample = content.slice(0, 160);
     var ttr = sample.length ? sample.filter(function (x, i) { return sample.indexOf(x) === i; }).length / sample.length : 0;
-    var lr = ttr >= 0.75 ? 7 : ttr >= 0.68 ? 6.5 : ttr >= 0.6 ? 6 : ttr >= 0.52 ? 5.5 : 5;
+    var lr = ttr >= 0.85 ? 8 : ttr >= 0.8 ? 7.5 : ttr >= 0.75 ? 7 : ttr >= 0.68 ? 6.5 : ttr >= 0.6 ? 6 : ttr >= 0.52 ? 5.5 : ttr >= 0.44 ? 5 : ttr >= 0.36 ? 4 : 3;
     var longShare = n ? w.filter(function (x) { return x.length >= 8; }).length / n : 0;
     if (longShare < 0.08) { lr -= 0.5; tips.lr.push("Most of your words are short and simple. Use more precise topic words, for example \"infrastructure\", \"affordable\", \"significantly\"."); }
+    else if (longShare >= 0.18) { lr += 0.5; good.push("You use plenty of longer, more precise words."); }
     else if (longShare >= 0.14) good.push("You use a fair number of longer, more precise words.");
     var freq = {};
     content.forEach(function (x) { freq[x] = (freq[x] || 0) + 1; });
@@ -88,7 +93,7 @@
 
     /* Grammatical range and accuracy */
     var complexShare = sentences.length ? sentences.filter(function (s) { var l = " " + s.toLowerCase() + " "; return SUBORD.some(function (p) { return l.indexOf(" " + p + " ") >= 0; }); }).length / sentences.length : 0;
-    var gra = complexShare >= 0.5 ? 6.5 : complexShare >= 0.35 ? 6 : complexShare >= 0.2 ? 5.5 : 5;
+    var gra = complexShare >= 0.65 ? 7.5 : complexShare >= 0.5 ? 7 : complexShare >= 0.35 ? 6 : complexShare >= 0.2 ? 5.5 : complexShare > 0 ? 5 : 4;
     if (complexShare < 0.35) tips.gra.push("Only " + Math.round(complexShare * 100) + "% of your sentences are complex. Add clauses with \"although\", \"which\", \"while\" or \"if\".");
     else good.push("You mix simple and complex sentences.");
     if (sd < 4 && sentences.length > 5) { gra -= 0.5; tips.gra.push("Your sentences are all about the same length. Mix short sentences with longer ones."); }
@@ -111,25 +116,30 @@
     var doubled = (low.match(/\b(\w+)\s+\1\b/g) || []).filter(function (x) { return !/^(that that|had had)$/.test(x); });
     if (doubled.length) errs.push("repeated word: " + doubled.slice(0, 3).join(", "));
     var errRate = n ? (lowerStart + iLower + noSpace + spaceBefore + contr.length + doubled.length + miss.length) / n * 100 : 0;
-    if (errRate > 2) gra -= 1; else if (errRate > 0.5) gra -= 0.5;
+    if (errRate > 2) gra -= 1.5; else if (errRate > 1) gra -= 1; else if (errRate > 0.3) gra -= 0.5;
+    else if (n >= 200 && sd >= 6 && complexShare >= 0.5) { gra += 1; good.push("No basic mistakes were found, and your sentence structures vary a lot."); }
     if (errs.length) tips.gra.push("Small accuracy problems: " + errs.join("; ") + ".");
     gra = clamp(gra);
 
-    if (n < 150) { tr = Math.min(tr, 4.5); cc = Math.min(cc, 5); lr = Math.min(lr, 5); gra = Math.min(gra, 5); }
-    if (n < 100) { tr = 4; cc = Math.min(cc, 4); lr = Math.min(lr, 4.5); gra = Math.min(gra, 4.5); }
+    if (n < 150) { cc = Math.min(cc, 5); lr = Math.min(lr, 5); gra = Math.min(gra, 5); }
+    if (n < 100) { cc = Math.min(cc, 4); lr = Math.min(lr, 4); gra = Math.min(gra, 4); }
+    if (n < 50) { cc = Math.min(cc, 2.5); lr = Math.min(lr, 3); gra = Math.min(gra, 3); }
+    if (n < 20) { cc = 1; lr = Math.min(lr, 2); gra = Math.min(gra, 2); }
     if (errRate > 4) gra = Math.min(gra, 4.5);
 
-    return { n: n, paras: paras.length, sentences: sentences.length, tr: tr, cc: cc, lr: lr, gra: gra, band: n < 100 ? Math.min(4, overallBand([tr, cc, lr, gra])) : overallBand([tr, cc, lr, gra]), tips: tips, good: good };
+    return { n: n, paras: paras.length, sentences: sentences.length, tr: tr, cc: cc, lr: lr, gra: gra, band: overallBand([tr, cc, lr, gra]), tips: tips, good: good };
   }
 
   function render(r) {
-    var crit = [["Task Response", r.tr, r.tips.tr], ["Coherence and Cohesion", r.cc, r.tips.cc], ["Lexical Resource", r.lr, r.tips.lr], ["Grammatical Range and Accuracy", r.gra, r.tips.gra]];
-    var low = Math.max(3, r.band - 0.5), high = Math.min(8, r.band + 0.5);
-    var h = '<p class="hint">Estimated band</p><div class="score">' + r.band.toFixed(1) + '</div>' +
+    var crit = [["Task Response", r.tr, r.tips.tr, "Did you answer every part of the question, with a clear position and developed ideas?"], ["Coherence and Cohesion", r.cc, r.tips.cc, "Is the essay organised into clear paragraphs, with ideas linked logically?"], ["Lexical Resource", r.lr, r.tips.lr, "How wide and precise is your vocabulary, and do you avoid repetition?"], ["Grammatical Range and Accuracy", r.gra, r.tips.gra, "Do you use a mix of simple and complex sentences, and how accurate are they?"]];
+    var NAMES = { 9: "Expert user", 8: "Very good user", 7: "Good user", 6: "Competent user", 5: "Modest user", 4: "Limited user", 3: "Extremely limited user", 2: "Intermittent user", 1: "Non-user" };
+    var low = Math.max(1, r.band - 0.5), high = Math.min(9, r.band + 0.5);
+    var h = '<p class="hint">Estimated band (IELTS scale 1 to 9)</p><div class="score">' + r.band.toFixed(1) + ' <span class="band-name">' + NAMES[Math.floor(r.band)] + '</span></div>' +
+      '<div class="band-scale" aria-hidden="true"><span style="width:' + (r.band / 9 * 100) + '%"></span></div>' +
       "<p>Likely range: <b>" + low.toFixed(1) + " to " + high.toFixed(1) + "</b>. " + r.n + " words, " + r.paras + " paragraphs, " + r.sentences + " sentences.</p>" +
       '<div class="crit-grid">';
     crit.forEach(function (c) {
-      h += '<div class="crit"><div class="crit-head"><span>' + c[0] + "</span><b>" + c[1].toFixed(1) + "</b></div>";
+      h += '<div class="crit"><div class="crit-head"><span>' + c[0] + "</span><b>" + c[1].toFixed(1) + '<small> / 9</small></b></div><p class="crit-what">' + c[3] + "</p>";
       h += c[2].length ? "<ul>" + c[2].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : '<p class="hint">No problems found by the automatic check.</p>';
       h += "</div>";
     });

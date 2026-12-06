@@ -149,9 +149,15 @@ select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px soli
 .mock-title { font-weight: 700; }
 .card.featured { border: 2px solid var(--accent); }
 .q { scroll-margin-top: 140px; }
-.crit-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 14px 0; }
+.crit-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 14px 0; }
 .crit { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
 .crit-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 6px; }
 .crit-head b { font-family: var(--font-display); color: var(--accent); font-size: 20px; }
 .crit ul { margin: 0; padding-left: 18px; }
 .crit li { margin-bottom: 6px; }
+.band-name { font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 8px; }
+.band-scale { height: 8px; border-radius: 99px; background: var(--surface-2); margin: 10px 0 14px; overflow: hidden; }
+.band-scale span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.crit-head small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.crit-what { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.crit-head b { white-space: nowrap; }
