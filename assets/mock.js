@@ -5,7 +5,20 @@
   var dataEl = document.getElementById("mock-data");
   if (!dataEl) return;
   var test = JSON.parse(dataEl.textContent);
+  var startBtn = document.getElementById("mock-start");
+  startBtn.disabled = true;
+  startBtn.textContent = "Loading questions...";
+  var loads = [];
+  test.sections.forEach(function (s) {
+    s.modules.forEach(function (m, k) {
+      if (typeof m === "string") loads.push(fetch(m).then(function (r) { return r.json(); }).then(function (j) { s.modules[k] = j; }));
+    });
+  });
+  Promise.all(loads).then(init, function () { startBtn.textContent = "Could not load the test. Please reload the page."; });
 
+  function init() {
+  startBtn.disabled = false;
+  startBtn.textContent = "Start the test";
   var modules = [];
   test.sections.forEach(function (s, si) {
     s.modules.forEach(function (m) { modules.push({ section: si, title: m.title, minutes: m.minutes, questions: m.questions }); });
@@ -215,8 +228,9 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  document.getElementById("mock-start").addEventListener("click", function () {
+  startBtn.addEventListener("click", function () {
     document.getElementById("mock-intro").hidden = true;
     renderModule(0);
   });
+  }
 })();
