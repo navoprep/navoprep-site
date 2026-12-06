@@ -149,3 +149,9 @@ select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px soli
 .mock-title { font-weight: 700; }
 .card.featured { border: 2px solid var(--accent); }
 .q { scroll-margin-top: 140px; }
+.crit-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 14px 0; }
+.crit { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+.crit-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; margin-bottom: 6px; }
+.crit-head b { font-family: var(--font-display); color: var(--accent); font-size: 20px; }
+.crit ul { margin: 0; padding-left: 18px; }
+.crit li { margin-bottom: 6px; }
