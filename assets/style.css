@@ -161,3 +161,4 @@ select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px soli
 .crit-head small { font-size: 13px; color: var(--muted); font-weight: 600; }
 .crit-what { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
 .crit-head b { white-space: nowrap; }
+[hidden] { display: none !important; }
