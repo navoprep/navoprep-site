@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://navoprep.netlify.app/sitemap.xml
+Sitemap: https://navoprep.github.io/sitemap.xml
