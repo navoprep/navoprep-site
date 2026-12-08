@@ -1,4 +1,5 @@
-/* NavoPrep: automatic IELTS Writing Task 2 check. Rough band estimate from measurable features only. */
+/* NavoPrep: IELTS Writing Task 2 check. Uses the AI checker when it is set up in assets/ai.js;
+   otherwise, or if the AI is unavailable, a quick offline estimate from measurable features. */
 (function () {
   "use strict";
   var area = document.getElementById("essay");
@@ -130,7 +131,7 @@
     return { n: n, paras: paras.length, sentences: sentences.length, tr: tr, cc: cc, lr: lr, gra: gra, band: overallBand([tr, cc, lr, gra]), tips: tips, good: good };
   }
 
-  function render(r) {
+  function render(r, note) {
     var crit = [["Task Response", r.tr, r.tips.tr, "Did you answer every part of the question, with a clear position and developed ideas?"], ["Coherence and Cohesion", r.cc, r.tips.cc, "Is the essay organised into clear paragraphs, with ideas linked logically?"], ["Lexical Resource", r.lr, r.tips.lr, "How wide and precise is your vocabulary, and do you avoid repetition?"], ["Grammatical Range and Accuracy", r.gra, r.tips.gra, "Do you use a mix of simple and complex sentences, and how accurate are they?"]];
     var NAMES = { 9: "Expert user", 8: "Very good user", 7: "Good user", 6: "Competent user", 5: "Modest user", 4: "Limited user", 3: "Extremely limited user", 2: "Intermittent user", 1: "Non-user" };
     var low = Math.max(1, r.band - 0.5), high = Math.min(9, r.band + 0.5);
@@ -145,19 +146,75 @@
     });
     h += "</div>";
     if (r.good.length) h += '<p><b>What works:</b> ' + r.good.map(esc).join(" ") + "</p>";
-    h += '<p class="hint">How this works: the check measures length, paragraphs, linking words, vocabulary range, sentence variety and common mistakes. It cannot read your ideas or catch every grammar error, so a real examiner may give a different band. Use it to compare your own essays over time.</p>';
-    out.innerHTML = h;
+    h += '<p class="hint">How this works: the quick check measures length, paragraphs, linking words, vocabulary range, sentence variety and common mistakes. It cannot read your ideas or catch every grammar error, so a real examiner may give a different band. Use it to compare your own essays over time.</p>';
+    show(note ? '<p class="ai-note">' + esc(note) + "</p>" + h : h);
+  }
+
+  function show(html) {
+    out.innerHTML = html;
     out.classList.add("show");
     out.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  /* Result of the AI check (see assets/ai.js and ai-worker/worker.js). */
+  function renderAI(r) {
+    var A = window.NavoAI;
+    var c = r.criteria;
+    var h = A.scoreHead(r.overall, "Estimated band from the AI check (IELTS scale 0 to 9)") +
+      "<p>" + r.words + " words. Each criterion gets a whole band; the overall band is their average.</p>" +
+      '<div class="crit-grid">' +
+      A.critCard("Task Response", "Did you answer every part of the question, with a clear position and developed ideas?", c.task_response) +
+      A.critCard("Coherence and Cohesion", "Is the essay organised into clear paragraphs, with ideas linked logically?", c.coherence_cohesion) +
+      A.critCard("Lexical Resource", "How wide and precise is your vocabulary?", c.lexical_resource) +
+      A.critCard("Grammatical Range and Accuracy", "Do you use a mix of simple and complex sentences, and how accurate are they?", c.grammar) +
+      "</div>";
+    if (r.fixes && r.fixes.length) h += "<h3>Fix these first</h3>" + A.fixList(r.fixes);
+    if (r.strengths) h += "<p><b>What works:</b> " + esc(r.strengths) + "</p>";
+    if (r.next_step) h += "<p><b>Next step:</b> " + esc(r.next_step) + "</p>";
+    h += '<p class="hint">This band is an estimate from an AI model, not an official IELTS score, and a real examiner may give a different band. AI checks left today on this device: ' + A.left() + ".</p>";
+    show(h);
+  }
+
+  var langSel = document.getElementById("fb-lang");
+  var privacy = document.getElementById("ai-privacy");
+  var aiOn = !!(window.NavoAI && window.NavoAI.enabled());
+  if (window.NavoAI) window.NavoAI.setupLang(langSel, document.getElementById("fb-lang-wrap"));
+  if (privacy) privacy.hidden = !aiOn;
+  var busy = false;
+
   btn.addEventListener("click", function () {
-    if (words(area.value).length < 50) {
-      out.innerHTML = "<p>Write at least 50 words first, then press the button again.</p>";
-      out.classList.add("show");
+    if (busy) return;
+    var text = area.value;
+    var prompt = promptBox ? promptBox.textContent : "";
+    if (words(text).length < 50) {
+      show("<p>Write at least 50 words first, then press the button again.</p>");
       return;
     }
-    render(analyse(area.value, promptBox ? promptBox.textContent : ""));
+    if (!aiOn) { render(analyse(text, prompt)); return; }
+    if (window.NavoAI.left() <= 0) {
+      render(analyse(text, prompt), "You have used all " + window.NavoAI.limit + " AI checks for today on this device. Here is the quick automatic check instead. The AI check works again tomorrow.");
+      return;
+    }
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = "Checking...";
+    show(window.NavoAI.loading("The AI is reading your essay. This usually takes 10 to 40 seconds."));
+    window.NavoAI.post("/writing", JSON.stringify({ question: prompt, essay: text, lang: langSel ? langSel.value : "en" }), "application/json", 90000)
+      .then(function (r) {
+        window.NavoAI.countUse();
+        renderAI(r);
+      }, function (err) {
+        if (err.code === "too_short" || err.code === "too_long" || err.code === "not_assessable") {
+          show("<p>" + esc(err.message) + "</p>");
+        } else {
+          render(analyse(text, prompt), err.message + " Meanwhile, here is the quick automatic check.");
+        }
+      })
+      .then(function () {
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = "Check my essay";
+      });
   });
 
   window.NavoEssay = { analyse: analyse };

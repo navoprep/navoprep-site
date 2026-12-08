@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELTS Writing Task 2 practice with automatic essay check | NavoPrep</title>
-<meta name="description" content="Practise IELTS Writing Task 2 online: 40-minute timer, word counter and an automatic essay check with an estimated band and tips for each criterion.">
+<title>IELTS Writing Task 2 practice with AI essay check | NavoPrep</title>
+<meta name="description" content="Practise IELTS Writing Task 2 online: 40-minute timer, word counter and an AI essay check with an estimated band, comments for each criterion and the mistakes to fix.">
 <link rel="canonical" href="https://navoprep.github.io/ielts-writing-practice.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NavoPrep">
-<meta property="og:title" content="IELTS Writing Task 2 practice with automatic essay check | NavoPrep">
-<meta property="og:description" content="Practise IELTS Writing Task 2 online: 40-minute timer, word counter and an automatic essay check with an estimated band and tips for each criterion.">
+<meta property="og:title" content="IELTS Writing Task 2 practice with AI essay check | NavoPrep">
+<meta property="og:description" content="Practise IELTS Writing Task 2 online: 40-minute timer, word counter and an AI essay check with an estimated band, comments for each criterion and the mistakes to fix.">
 <meta property="og:url" content="https://navoprep.github.io/ielts-writing-practice.html">
 <meta name="theme-color" content="#0A7466">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,24 +20,25 @@
 <body>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="index.html">Navo<span>Prep</span></a>
-<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="sat-practice-tests.html">SAT</a><a href="ielts-practice-tests.html">IELTS</a><a href="ielts-writing-practice.html" aria-current="page">Writing</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="sat-practice-tests.html">SAT</a><a href="ielts-practice-tests.html">IELTS</a><a href="ielts-writing-practice.html" aria-current="page">Writing</a><a href="ielts-speaking-practice.html">Speaking</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
 
 <section class="hero"><h1>IELTS Writing Task 2 practice</h1>
-<p class="lead">Choose a question, start the 40-minute timer and write at least 250 words. When you finish, press Check my essay to get an estimated band and tips for each IELTS criterion.</p></section>
+<p class="lead">Choose a question, start the 40-minute timer and write at least 250 words. When you finish, press Check my essay. The AI check gives an estimated band, a comment for each IELTS criterion and the mistakes to fix first.</p></section>
 <section>
 <div class="test-bar"><label>Essay question <select id="prompt-select"><option value="Some people think that children should start learning a foreign language at primary school. Others believe they should wait until secondary school. Discuss both views and give your own opinion.">Question 1</option><option value="In many countries, more and more people are moving from the countryside to big cities. Why is this happening? Is it a positive or negative development?">Question 2</option><option value="Some people believe that university education should be free for everyone. To what extent do you agree or disagree?">Question 3</option><option value="Online learning is becoming more common than classroom learning. Do the advantages of this outweigh the disadvantages?">Question 4</option><option value="Governments should spend more money on public transport than on building new roads. To what extent do you agree or disagree?">Question 5</option></select></label>
 <span><span class="timer" id="w-timer">40:00</span> <button class="btn" id="w-start" type="button">Start timer</button></span></div>
 <div class="prompt-box" id="prompt-box"></div>
 <textarea class="essay" id="essay" placeholder="Write your essay here..." aria-label="Your essay"></textarea>
 <p class="progress-text" id="word-count">0 words</p>
-<div class="submit-row"><button class="btn" id="essay-check" type="button">Check my essay</button></div>
+<div class="submit-row"><button class="btn" id="essay-check" type="button">Check my essay</button><label class="fb-lang" id="fb-lang-wrap" hidden>Feedback language <select id="fb-lang"><option value="en">English</option><option value="ru">Русский</option><option value="uz">O‘zbekcha</option></select></label></div>
+<p class="hint" id="ai-privacy" hidden>The AI check sends your essay to the NavoPrep checker on Cloudflare, where an AI model marks it. NavoPrep does not keep a copy.</p>
 <div class="result" id="essay-result" aria-live="polite"></div>
 </section>
 <section class="prose">
 <h2>Check it yourself too</h2>
-<p>The automatic check cannot read your ideas. Read your essay once more and tick each point honestly. Every unticked line is something to fix in your next essay.</p>
+<p>An AI check can be wrong too. Read your essay once more and tick each point honestly. Every unticked line is something to fix in your next essay.</p>
 <div class="checklist"><label><input type="checkbox"><span>I answered every part of the question.</span></label><label><input type="checkbox"><span>My opinion is clear in the introduction and the conclusion.</span></label><label><input type="checkbox"><span>Each body paragraph has one main idea with an example or explanation.</span></label><label><input type="checkbox"><span>I used linking words where they help, not in every sentence.</span></label><label><input type="checkbox"><span>I used a range of vocabulary and did not repeat the same words from the question.</span></label><label><input type="checkbox"><span>I mixed simple and complex sentences.</span></label><label><input type="checkbox"><span>I checked spelling, articles (a, an, the) and verb tenses.</span></label><label><input type="checkbox"><span>The essay has at least 250 words.</span></label></div>
 </section>
 </main>
@@ -46,6 +47,7 @@
 <span><a href="sat-practice-tests.html">SAT tests</a> &middot; <a href="ielts-practice-tests.html">IELTS tests</a> &middot; <a href="about.html">About</a></span>
 </div></footer>
 <script src="assets/app.js" defer></script>
+<script src="assets/ai.js" defer></script>
 <script src="assets/essay.js" defer></script>
 </body>
 </html>
