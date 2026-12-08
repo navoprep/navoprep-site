@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Speaking practice with AI feedback | NavoPrep</title>
+<meta name="description" content="Practise IELTS Speaking Parts 1, 2 and 3 online: record your answer and get an estimated band for fluency, vocabulary and grammar, a transcript and the mistakes to fix.">
+<link rel="canonical" href="https://navoprep.github.io/ielts-speaking-practice.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NavoPrep">
+<meta property="og:title" content="IELTS Speaking practice with AI feedback | NavoPrep">
+<meta property="og:description" content="Practise IELTS Speaking Parts 1, 2 and 3 online: record your answer and get an estimated band for fluency, vocabulary and grammar, a transcript and the mistakes to fix.">
+<meta property="og:url" content="https://navoprep.github.io/ielts-speaking-practice.html">
+<meta name="theme-color" content="#0A7466">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html">Navo<span>Prep</span></a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="sat-practice-tests.html">SAT</a><a href="ielts-practice-tests.html">IELTS</a><a href="ielts-writing-practice.html">Writing</a><a href="ielts-speaking-practice.html" aria-current="page">Speaking</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero"><h1>IELTS Speaking practice</h1>
+<p class="lead">Pick a question and record your answer. The AI check turns it into text and gives an estimated band for fluency, vocabulary and grammar, with the mistakes to fix first.</p></section>
+<section>
+<div class="test-bar sp-bar">
+<label>Part <select id="part-select"><option value="1">Part 1: short answers</option><option value="2">Part 2: long turn</option><option value="3">Part 3: discussion</option></select></label>
+<label>Question <select id="question-select"></select></label>
+</div>
+<div class="prompt-box" id="sp-prompt"></div>
+<p class="hint" id="sp-guide"></p>
+<div class="notes-box" id="notes-box" hidden><label for="sp-notes">Notes for your talk (only you see them)</label><textarea class="notes" id="sp-notes" placeholder="Key words for each point on the card..."></textarea></div>
+<div class="rec-panel">
+<div class="rec-status"><span class="rec-dot" id="rec-dot"></span><span id="rec-label">Ready</span><span class="timer" id="rec-timer">1:00</span></div>
+<div class="level" aria-hidden="true"><span id="level-bar"></span></div>
+<div class="btn-row"><button class="btn" id="rec-start" type="button">Start recording</button><button class="btn" id="rec-speak-now" type="button" hidden>Start speaking now</button><button class="btn secondary" id="rec-stop" type="button" hidden>Stop</button></div>
+</div>
+<p class="hint" id="sp-msg" role="status" aria-live="polite"></p>
+<div class="playback" id="playback" hidden>
+<audio id="sp-audio" controls preload="metadata"></audio>
+<div class="submit-row"><button class="btn" id="sp-check" type="button">Check my answer</button><button class="btn secondary" id="sp-again" type="button">Record again</button>
+<label class="fb-lang" id="sp-lang-wrap" hidden>Feedback language <select id="sp-lang"><option value="en">English</option><option value="ru">Русский</option><option value="uz">O‘zbekcha</option></select></label></div>
+<p class="hint" id="sp-privacy"></p>
+</div>
+<div class="result" id="sp-result" aria-live="polite"></div>
+</section>
+<section class="prose">
+<h2>Check it yourself too</h2>
+<p>The AI works from a transcript of your answer, so it cannot judge your pronunciation. Listen to your recording and tick each point honestly.</p>
+<div class="checklist"><label><input type="checkbox"><span>I answered the question directly in my first sentence.</span></label><label><input type="checkbox"><span>I gave a reason and an example, not only a short answer.</span></label><label><input type="checkbox"><span>I kept talking without long silences.</span></label><label><input type="checkbox"><span>Word endings such as -s and -ed are clear in the recording.</span></label><label><input type="checkbox"><span>I stressed the important words in each sentence.</span></label><label><input type="checkbox"><span>I did not use the same linking word again and again.</span></label><label><input type="checkbox"><span>In Part 2 I spoke for at least 1 minute 30 seconds and covered every point.</span></label></div>
+<h2>How the Speaking test works</h2>
+<p>The test is a face-to-face talk with an examiner and lasts 11 to 14 minutes. Part 1 has short questions about you, your home, work or studies. In Part 2 you get a task card, prepare for 1 minute and speak for up to 2 minutes. Part 3 is a discussion of more general questions linked to the Part 2 topic.</p>
+<p>The examiner marks four criteria: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, and Pronunciation. The AI check here marks the first three.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; <span id="year">2026</span> NavoPrep. Free SAT and IELTS practice.</span>
+<span><a href="sat-practice-tests.html">SAT tests</a> &middot; <a href="ielts-practice-tests.html">IELTS tests</a> &middot; <a href="about.html">About</a></span>
+</div></footer>
+<script src="assets/app.js" defer></script>
+<script src="assets/ai.js" defer></script>
+<script src="assets/speaking.js" defer></script>
+</body>
+</html>
