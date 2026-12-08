@@ -5,7 +5,7 @@
   /* Address of the Cloudflare Worker (see ai-worker/README.md), for example
      "https://navoprep-ai.yourname.workers.dev". While it is empty, the Writing page
      uses the offline check and the Speaking page only records. */
-  var AI_URL = "";
+  var AI_URL = "https://navoprep-ai.yigitabdulahatov41.workers.dev";
 
   /* AI checks per day on one device. The free Cloudflare quota is shared by everyone. */
   var DAILY_LIMIT = 10;
