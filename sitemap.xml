@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://navoprep.github.io/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://navoprep.github.io/sat-practice-tests.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://navoprep.github.io/sat-practice-tests.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://navoprep.github.io/ielts-practice-tests.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://navoprep.github.io/ielts-writing-practice.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://navoprep.github.io/ielts-speaking-practice.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://navoprep.github.io/about.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://navoprep.github.io/tests/sat-math-1.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://navoprep.github.io/tests/sat-math-2.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://navoprep.github.io/tests/sat-math-3.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://navoprep.github.io/tests/sat-math-1.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://navoprep.github.io/tests/sat-math-2.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://navoprep.github.io/tests/sat-math-3.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://navoprep.github.io/tests/sat-rw-1.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://navoprep.github.io/tests/ielts-reading-1.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://navoprep.github.io/tests/sat-full-1.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://navoprep.github.io/tests/sat-full-1.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://navoprep.github.io/csca-practice-tests.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://navoprep.github.io/hsk-practice-tests.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://navoprep.github.io/tests/csca-math-1.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://navoprep.github.io/tests/csca-math-1-zh.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://navoprep.github.io/tests/hsk4-mock-1.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
