@@ -12,8 +12,12 @@
   startBtn.textContent = "Loading questions...";
   var loads = [];
   function load(url, put) {
-    loads.push(fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(put));
+    var key = url.split("/").pop().replace(/\.json$/, "").replace(test.id + "-", "");
+    loads.push(fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (j) { j.key = key; put(j); }));
   }
+  /* Skill area of each question, one letter per question (see SKILLS below). Optional: the test works without it. */
+  var domains = null;
+  loads.push(fetch("../assets/data/sat-domains.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { domains = d && d[test.id] || null; }, function () {}));
   test.sections.forEach(function (s) {
     s.modules.forEach(function (m, k) {
       if (typeof m === "string") load(m, function (j) { s.modules[k] = j; });
@@ -34,7 +38,7 @@
       var adaptive = !!(m.easier && m.harder);
       var shown = adaptive ? m.harder : m;
       modules.push({ section: si, slot: k, adaptive: adaptive, versions: adaptive ? m : null, level: null,
-        title: shown.title, minutes: shown.minutes, questions: shown.questions });
+        title: shown.title, minutes: shown.minutes, questions: shown.questions, key: shown.key });
     });
   });
   var answers = modules.map(function (m) { return m.questions.map(function () { return null; }); });
@@ -103,7 +107,7 @@
     m.need = routeNeed(m.section);
     m.level = m.firstCorrect >= m.need ? "harder" : "easier";
     var v = m.versions[m.level];
-    m.title = v.title; m.minutes = v.minutes; m.questions = v.questions;
+    m.title = v.title; m.minutes = v.minutes; m.questions = v.questions; m.key = v.key;
     answers[i] = v.questions.map(function () { return null; });
     flags[i] = v.questions.map(function () { return false; });
   }
@@ -344,7 +348,7 @@
       m.questions.forEach(function (q, j) {
         var v = answers[i][j], ok = isRight(q, v);
         if (ok) c++;
-        rows.push({ n: j + 1, right: q.type === "input" ? q.answer[0] : "ABCD"[q.answer], yours: v === null ? "" : (q.type === "input" ? String(v) : "ABCD"[v]), status: v === null ? "omitted" : ok ? "correct" : "incorrect" });
+        rows.push({ n: j + 1, skill: domains && domains[m.key] ? domains[m.key].charAt(j) : "", right: q.type === "input" ? q.answer[0] : "ABCD"[q.answer], yours: v === null ? "" : (q.type === "input" ? String(v) : "ABCD"[v]), status: v === null ? "omitted" : ok ? "correct" : "incorrect" });
         var yours = v === null ? "no answer" : (q.type === "input" ? esc(v) : "ABCD"[v] + ". " + q.options[v]);
         var right = q.type === "input" ? esc(q.answer[0]) : "ABCD"[q.answer] + ". " + q.options[q.answer];
         review += '<details class="q review ' + (ok ? "ok" : "no") + '"><summary><span class="mark">' + (ok ? "&#10003;" : "&#10007;") + "</span> Question " + (j + 1) +
@@ -375,6 +379,20 @@
           "easier Module 2 (the harder one takes " + r.need + " or more)." + (cap ? " On this path the section score stops at about " + cap + "." : "")) + "</li>";
     }).join("");
     var adaptive = secRaw.some(function (r) { return r.level; });
+    var skills = [];
+    Object.keys(SKILLS).forEach(function (code) {
+      var c = 0, t = 0;
+      keyRows.forEach(function (m) { m.rows.forEach(function (r) { if (r.skill === code) { t++; if (r.status === "correct") c++; } }); });
+      if (t) skills.push({ code: code, name: SKILLS[code][0], section: SKILLS[code][1], c: c, t: t });
+    });
+    var skillHtml = skills.length ? "<h3>Knowledge and skills</h3>" + test.sections.map(function (sec) {
+      return '<p class="hint" style="margin:14px 0 6px">' + esc(sec.name) + "</p>" + skills.filter(function (k) { return k.section === sec.name; }).map(function (k) {
+        var pct = Math.round(100 * k.c / k.t);
+        return '<div style="display:flex;align-items:center;gap:12px;margin:6px 0;text-align:left"><span style="flex:0 0 46%">' + esc(k.name) + '</span>' +
+          '<span style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden"><span style="display:block;height:100%;width:' + pct + '%;background:var(--hi,#ae9357)"></span></span>' +
+          '<span class="hint" style="flex:0 0 auto;min-width:64px;text-align:right">' + k.c + " of " + k.t + "</span></div>";
+      }).join("");
+    }).join("") : "";
     try {
       var all = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
       var prev = all[test.id] || {};
@@ -383,7 +401,7 @@
     } catch (e) {}
     stage.innerHTML =
       '<div class="result show"><p class="hint">Estimated total score</p><div class="score">' + total + '</div>' +
-      '<div class="score-split">' + splitBox(0) + splitBox(1) + "</div>" +
+      '<div class="score-split">' + splitBox(0) + splitBox(1) + "</div>" + skillHtml +
       (adaptive ? "<h3>Which Module 2 you got</h3><ul class=\"route-notes\">" + routeNotes + "</ul>" +
         "<p>This is an estimate. Like the real digital SAT in Bluebook, this test is adaptive, but the College Board does not publish how many correct answers lead to the harder module or how much each question counts. NavoPrep uses approximate rules: about two-thirds right in Module 1 for the harder Module 2, and a highest section score of about 620 on the easier path.</p>" :
         "<p>This is a rough estimate. The College Board scales each test differently, so your official score can be higher or lower. Use it to track your progress from one practice test to the next.</p>") +
@@ -399,13 +417,18 @@
     lastReport = {
       total: total,
       sections: secRaw.map(function (r, si) { return { name: test.sections[si].name, score: scores[si], c: r.c, t: r.t, level: r.level }; }),
-      modules: keyRows, notes: plainNotes, finished: new Date()
+      modules: keyRows, notes: plainNotes, skills: skills, finished: new Date()
     };
     wireReport();
   }
 
   /* PDF score report in the spirit of the Bluebook practice score report, built in the browser with pdfmake. */
   var lastReport = null, STUDENT_KEY = "navoprep:student";
+  var SKILLS = {
+    I: ["Information and Ideas", "Reading and Writing"], C: ["Craft and Structure", "Reading and Writing"],
+    E: ["Expression of Ideas", "Reading and Writing"], S: ["Standard English Conventions", "Reading and Writing"],
+    A: ["Algebra", "Math"], M: ["Advanced Math", "Math"], P: ["Problem-Solving and Data Analysis", "Math"], G: ["Geometry and Trigonometry", "Math"]
+  };
   var PDF_LIBS = ["https://cdn.jsdelivr.net/npm/pdfmake@0.2.20/build/pdfmake.min.js", "https://cdn.jsdelivr.net/npm/pdfmake@0.2.20/build/vfs_fonts.js"];
   function reportBoxHtml() {
     var st = {};
@@ -415,7 +438,7 @@
     }
     return '<div class="report-box" style="margin:28px 0 8px;padding:20px;border:1px solid var(--line,#333);border-radius:14px;text-align:left">' +
       "<h3 style=\"margin-top:0\">Score report (PDF)</h3>" +
-      '<p class="hint">Enter the student’s name. The PDF has the scores, Module 1 and Module 2 results, time used and the full answer key, like the Bluebook score report.</p>' +
+      '<p class="hint">Enter the student’s name. The PDF has the scores, Module 1 and Module 2 results, time used, results by skill area and the full answer key, like the Bluebook score report.</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0">' + f("rep-first", "First name", st.first, "given-name") + f("rep-last", "Last name", st.last, "family-name") +
       f("rep-school", "School or learning center (optional)", st.school, "organization") + "</div>" +
       '<button class="btn" id="rep-pdf" type="button">Download PDF report</button> <span class="hint" id="rep-msg" role="status"></span></div>';
@@ -478,12 +501,26 @@
     ];
     if (R.notes.length) content.push({ text: "Which Module 2 the student got", fontSize: 13, bold: true, margin: [0, 0, 0, 4] }, { ul: R.notes, margin: [0, 0, 0, 14] });
     content.push({ text: "This is a practice estimate made by NavoPrep, not an official score. It is not from the College Board and is not endorsed by it. SAT is a trademark registered by the College Board. Real scores are scaled differently on each test, so an official score can be higher or lower.", fontSize: 8, color: MUTED });
+    if (R.skills.length) {
+      content.push({ text: "Knowledge and skills", fontSize: 18, bold: true, pageBreak: "before", margin: [0, 0, 0, 4] },
+        { text: "How the student did in each skill area of the SAT. Each question belongs to one area.", color: MUTED, margin: [0, 0, 0, 12] });
+      ["Reading and Writing", "Math"].forEach(function (sec) {
+        var list = R.skills.filter(function (k) { return k.section === sec; });
+        if (!list.length) return;
+        content.push({ text: sec.toUpperCase(), fontSize: 9, color: MUTED, characterSpacing: 1, margin: [0, 8, 0, 4] },
+          { table: { widths: [200, "*", 70, 40], body: list.map(function (k) {
+            var pct = Math.round(100 * k.c / k.t);
+            return [{ text: k.name, bold: true }, bar(k.c, 0, k.t, 160), { text: k.c + " of " + k.t, alignment: "right" }, { text: pct + "%", alignment: "right", color: MUTED }];
+          }) }, layout: grid(), margin: [0, 0, 0, 6] });
+      });
+      content.push({ text: "Practice tip: spend the next study week on the lowest bar in each section, then take another full test.", fontSize: 9, color: MUTED, margin: [0, 10, 0, 0] });
+    }
     R.modules.forEach(function (m, k) {
       content.push({ text: m.section + ": Module " + m.slot + (m.level ? " (" + m.level + ")" : ""), fontSize: 14, bold: true, pageBreak: "before", margin: [0, 0, 0, 2] },
         { text: m.c + " of " + m.rows.length + " correct", color: MUTED, margin: [0, 0, 0, 6] },
-        { table: { headerRows: 1, widths: [50, "*", "*", 80], body: [[th("Question"), th("Correct answer"), th("Student’s answer"), th("Result")]].concat(m.rows.map(function (r) {
+        { table: { headerRows: 1, widths: [44, "*", 62, 72, 60], body: [[th("Question"), th("Skill area"), th("Correct answer"), th("Student’s answer"), th("Result")]].concat(m.rows.map(function (r) {
           var col = r.status === "correct" ? "#1f7a3a" : r.status === "incorrect" ? "#b3261e" : MUTED;
-          return [String(r.n), { text: r.right, bold: true }, r.yours || { text: "Omitted", color: MUTED }, { text: cap(r.status), color: col, bold: r.status !== "omitted" }];
+          return [String(r.n), { text: r.skill && SKILLS[r.skill] ? SKILLS[r.skill][0] : "–", fontSize: 9 }, { text: r.right, bold: true }, r.yours || { text: "Omitted", color: MUTED }, { text: cap(r.status), color: col, bold: r.status !== "omitted" }];
         })) }, layout: grid() });
     });
     return {
