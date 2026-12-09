@@ -121,7 +121,7 @@
     titleEl.textContent = m.title;
     struck[i] = struck[i] || m.questions.map(function () { return []; });
     var isMath = test.sections[m.section].name === "Math";
-    if (window.NavoCalc) { if (isMath) window.NavoCalc.attach(bar); else window.NavoCalc.detach(); }
+    if (window.NavoCalc) window.NavoCalc.attach(bar);
     var html = '<div class="bb">';
     if (isMath) {
       html += '<details class="refsheet"><summary>Math reference sheet</summary><ul>' +
