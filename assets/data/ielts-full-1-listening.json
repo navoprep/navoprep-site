@@ -1,0 +1,115 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a woman phoning a leisure centre about a swimming course for her son.", "names": {"M1": "Receptionist", "F1": "Woman"},
+"script": [
+["M1", "Good morning, Riverside Leisure Centre. How can I help?"],
+["F1", "Hello. I’d like some information about the summer swimming courses for children, please."],
+["M1", "Of course. How old is the child?"],
+["F1", "My son is nine."],
+["M1", "Then he’d join the Junior course. The first one starts on the seventh of July, but I’m afraid that one is already full. The next one starts on the fourteenth of July and there are still a few places."],
+["F1", "The fourteenth is fine. How often are the lessons?"],
+["M1", "Twice a week. It used to be Tuesdays and Thursdays, but this year it’s Tuesdays and Fridays, both at half past four."],
+["F1", "And how long is each lesson?"],
+["M1", "Forty-five minutes. The children are usually quite tired after that."],
+["F1", "I’m sure. What does the course cost?"],
+["M1", "For members of the centre it’s sixty pounds for the six weeks. For non-members it’s seventy-two. Are you a member?"],
+["F1", "No, we aren’t."],
+["M1", "Then it’s seventy-two pounds. You can pay on the first day."],
+["F1", "Does he need any special equipment?"],
+["M1", "Goggles are optional. Every child must wear a swimming cap, and we sell those at reception for three pounds. And they must bring their own towel, because we don’t provide them."],
+["F1", "Right. A towel. Can I book him now?"],
+["M1", "Certainly. What’s your son’s name?"],
+["F1", "Leo Tremayne. That’s T, R, E, M, A, Y, N, E."],
+["M1", "Thank you. And your address?"],
+["F1", "Twenty-seven Ashby Road. Ashby is A, S, H, B, Y."],
+["M1", "And a contact phone number?"],
+["F1", "My mobile is oh seven seven oh oh, nine oh oh, four six one."],
+["M1", "Oh seven seven oh oh, nine oh oh, four six one. Can Leo swim at all?"],
+["F1", "A little. He can swim about ten metres, but he isn’t confident in deep water."],
+["M1", "That’s quite normal at his age. Does he have any medical conditions we should know about?"],
+["F1", "He has asthma, but it’s mild. He has an inhaler, and he’ll bring it with him."],
+["M1", "Thank you, I’ll make a note for the instructor. That’s everything. We look forward to seeing Leo on the fourteenth."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Riverside Leisure Centre: Junior swimming course</h4><p>Course starts: {{1}} July</p><p>Lessons on Tuesdays and {{2}} at 4.30 pm</p><p>Each lesson lasts {{3}} minutes</p><p>Price for non-members: £{{4}}</p><p>Children must wear a swimming cap and bring their own {{5}}</p><h4>Booking details</h4><p>Child’s name: Leo {{6}}</p><p>Address: 27 {{7}} Road</p><p>Phone: {{8}}</p><p>Can swim about {{9}} metres</p><p>Medical information: has mild {{10}}</p>",
+"answers": {"1": ["14", "14th", "fourteenth"], "2": ["Fridays", "Friday"], "3": ["45", "forty-five"], "4": ["72", "72.00"], "5": ["towel"], "6": ["Tremayne"], "7": ["Ashby"], "8": ["07700 900461", "07700900461", "07700 900 461"], "9": ["10", "ten"], "10": ["asthma"]}}
+]},
+{"title": "Part 2", "intro": "You will hear a volunteer coordinator talking to new volunteers at a nature reserve.", "names": {"F2": "Coordinator"},
+"script": [
+["F2", "Good morning, everyone, and welcome to Marsh End Nature Reserve. My name’s Hannah Price, and I coordinate the volunteer programme here. Before we go outside, I’ll give you some background and explain what you’ll be doing."],
+["F2", "A lot of people assume the reserve was always farmland, because it’s surrounded by fields. In fact, until the late nineteen-eighties this whole site was a gravel quarry. When the digging stopped, the pits filled with water, and that’s how our lakes were formed. The county council bought the land in nineteen ninety-one and opened it to the public three years later."],
+["F2", "We now have about sixty regular volunteers. You might expect most of them to come at weekends, but actually our busiest time is weekday mornings, when many of our retired volunteers are free. Weekends are mainly for public events."],
+["F2", "Before you do any practical work, you must attend our safety talk. It takes about an hour, and it’s held on the first Monday of every month. You don’t need to register online for it, just turn up. You’ll need strong boots for outdoor work, but there’s no need to buy any, because you can borrow a pair from us."],
+["F2", "The reserve has been in good condition this year. Litter used to be a real headache, but since we put more bins near the car park, that’s much better. And although we’ve had a lot of rain, the paths have drained well. Our biggest problem at the moment is deer. Their numbers have gone up, and they’re eating the young trees we planted last winter."],
+["F2", "So, what will you be doing? We’d love you to guide school groups eventually, but that needs extra training, so it isn’t something for your first month. The bird counts are done by our specialist team. What we’d like new volunteers to start with is two things: repairing the fences around the young trees, for obvious reasons, and cutting back the plants that are growing over the footpaths. The café, by the way, is run by a separate company, so it doesn’t use volunteers."],
+["F2", "Now, let me tell you where things are. The visitor centre is the first building you come to, right next to the main gate. From there, a path goes north to the lake, and the bird hide is beside the lake, on the western shore, so you can watch the water birds without disturbing them."],
+["F2", "The wildflower meadow used to be behind the café, but we moved it last year, and you’ll now find it near the old railway line, which runs along the eastern edge of the reserve. Finally, the tool store, where you’ll collect your equipment each morning, is at the top of the hill. It’s a bit of a climb, I’m afraid, but it’s the driest spot on the site."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 11–14", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 11, "stem": "Before 1991, the site of the reserve was", "options": ["farmland.", "a gravel quarry.", "a military airfield."], "a": 1},
+{"n": 12, "stem": "Most volunteers work", "options": ["on weekday mornings.", "at weekends.", "during school holidays."], "a": 0},
+{"n": 13, "stem": "Before doing practical work, new volunteers must", "options": ["buy their own boots.", "register on the website.", "attend a safety talk."], "a": 2},
+{"n": 14, "stem": "The main problem at the reserve this year is", "options": ["litter.", "flooded paths.", "damage caused by deer."], "a": 2}]},
+{"type": "pick2", "label": "Multiple choice (two answers)", "head": "Questions 15–16", "instr": "Choose TWO letters, A–E.", "n": [15, 16], "stem": "Which TWO tasks will new volunteers do in their first month?", "options": ["guiding school groups", "counting birds", "repairing fences", "cutting back plants", "serving in the café"], "a": [2, 3]},
+{"type": "match", "label": "Matching", "head": "Questions 17–20", "instr": "Where are these places on the reserve? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 17–20.", "options": [["A", "next to the main gate"], ["B", "beside the lake"], ["C", "at the top of the hill"], ["D", "near the old railway line"], ["E", "behind the café"], ["F", "by the river"]], "items": [
+{"n": 17, "stem": "the bird hide", "a": "B"},
+{"n": 18, "stem": "the visitor centre", "a": "A"},
+{"n": 19, "stem": "the wildflower meadow", "a": "D"},
+{"n": 20, "stem": "the tool store", "a": "C"}]}
+]},
+{"title": "Part 3", "intro": "You will hear two students, Maya and Tom, discussing their presentation on food waste in the university canteens.", "names": {"F1": "Maya", "M1": "Tom"},
+"script": [
+["M1", "So, Maya, we need to finish planning our presentation on food waste in the canteens. Shall we go through what we found?"],
+["F1", "Sure. I was surprised by the survey results, actually. I was sure most of the waste would be food that students leave on their plates."],
+["M1", "So was I. But the kitchen staff showed us that the biggest share was food that was cooked but never served. Plate waste was only second, and packaging was a very small part."],
+["F1", "How did you find the interview with the catering manager?"],
+["M1", "Really useful. I expected her to be defensive, but she was surprisingly honest. She admitted that the canteens order too much because they’re afraid of running out."],
+["F1", "Good. Now, the methods section. Should we explain in detail how we weighed the waste?"],
+["M1", "I think we should keep it short. The marking criteria say the methods should be clear, but most of the marks are for the recommendations."],
+["F1", "Agreed, a short methods section. But we have to mention the problem with the scales on the second day."],
+["M1", "Do we? It makes us look a bit careless."],
+["F1", "Some of the figures from that day are estimates, not measurements. If we don’t say so, people will think all our numbers are exact."],
+["M1", "That’s fair. Right, the recommendations. I liked the idea of smaller portions with free second helpings."],
+["F1", "Yes, it’s cheap and easy to do. That’s definitely in. What about a fine for students who leave a lot of food?"],
+["M1", "Students would hate it, and it would be very hard to enforce. Let’s leave that out."],
+["F1", "And selling unsold meals cheaply just before closing time? Several cafés in town already do that, and it works."],
+["M1", "Yes, let’s include it. Some American universities also cut waste by removing trays."],
+["F1", "But our canteens hardly use trays, so that wouldn’t make much difference here. I’d leave it out."],
+["M1", "OK. So, who does what? Somebody needs to design the slides."],
+["F1", "I’ll do the slides. I have the software at home."],
+["M1", "Great. I’ll email the catering manager to check she’s happy for us to use her figures."],
+["F1", "And the introduction? I think we should write that together, because it sets out our whole argument."],
+["M1", "Agreed. What about the handout?"],
+["F1", "You’re better at summarising than I am. Could you do it?"],
+["M1", "Fine, I’ll do the handout."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–24", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "What surprised the students about the survey results?", "options": ["the amount of plate waste", "how much packaging was thrown away", "that most waste was food that was never served"], "a": 2},
+{"n": 22, "stem": "Tom found the catering manager", "options": ["surprisingly honest.", "unwilling to answer questions.", "poorly informed."], "a": 0},
+{"n": 23, "stem": "What do they decide about the methods section?", "options": ["It should include photos.", "It should be short.", "It should come at the end."], "a": 1},
+{"n": 24, "stem": "Maya wants to mention the problem with the scales because", "options": ["the tutor asked them to.", "it shows the research was difficult.", "some figures are only estimates."], "a": 2}]},
+{"type": "pick2", "label": "Multiple choice (two answers)", "head": "Questions 25–26", "instr": "Choose TWO letters, A–E.", "n": [25, 26], "stem": "Which TWO recommendations do the students agree to include?", "options": ["smaller portions", "a fine for leaving food", "selling unsold meals cheaply", "removing trays", "a vegetarian day"], "a": [0, 2]},
+{"type": "match", "label": "Matching", "head": "Questions 27–30", "instr": "Who will do each task? Write the correct letter, A, B or C, next to Questions 27–30.", "options": [["A", "Maya"], ["B", "Tom"], ["C", "both Maya and Tom"]], "items": [
+{"n": 27, "stem": "designing the slides", "a": "A"},
+{"n": 28, "stem": "contacting the catering manager", "a": "B"},
+{"n": 29, "stem": "writing the introduction", "a": "C"},
+{"n": 30, "stem": "preparing the handout", "a": "B"}]}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about the history of the natural ice trade.", "names": {"M2": "Lecturer"},
+"script": [
+["M2", "Today I’m going to talk about the natural ice trade, an industry that was enormous in the nineteenth century and then disappeared almost completely."],
+["M2", "Before mechanical refrigeration, ice was a luxury. For centuries, wealthy families in Europe built ice houses. These were underground or partly underground buildings where ice cut from local ponds in winter could be kept into the summer. They were usually built on the north side of a hill, where they got less sun, and the ice was packed in straw, which helped to keep the heat out."],
+["M2", "The big change came in eighteen-oh-six, when a Boston businessman called Frederic Tudor sent a ship full of ice to the Caribbean. People laughed at him, and in a way they were right: much of the ice melted, and the first voyage made a loss. But Tudor kept experimenting. He discovered that sawdust from timber mills, which had been a useless waste product, was an excellent insulator, and it was almost free."],
+["M2", "In the eighteen-twenties, a new horse-drawn tool made it possible to cut the ice on frozen lakes into blocks that were all the same size. This mattered a great deal: blocks of one size could be packed tightly in ships, and they could be sold at a fixed price."],
+["M2", "The trade grew very quickly. In eighteen thirty-three, a ship carrying ice from Boston reached India, after a voyage of about four months, and a surprising amount of the cargo survived."],
+["M2", "Ice also changed daily life. Many households had an ice box, a wooden cupboard lined with metal, and an iceman delivered new blocks several times a week. Ice was essential to the brewing industry, because lager beer has to be fermented at low temperatures. And with ice, meat could be transported long distances by rail, in insulated wagons."],
+["M2", "So why did the trade end? There were two main reasons. First, as cities grew, the lakes near them became polluted, and doctors began to warn that natural ice was unsafe. Second, ice-making machines improved, and by the early twentieth century they could produce ice all year round at a lower cost than natural ice. Within a few decades, the great ice harvests were over."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+"html": "<h4>The natural ice trade</h4><p><b>Ice houses</b></p><ul><li>usually built on the {{31}} side of a hill</li><li>ice was packed in {{32}}</li></ul><p><b>Frederic Tudor</b></p><ul><li>1806: first voyage to the Caribbean made a {{33}}</li><li>found that {{34}} from timber mills kept ice cold</li></ul><p><b>Growth of the trade</b></p><ul><li>1820s: new tool cut ice into blocks of the same {{35}}</li><li>1833: ice reached {{36}} after about four months at sea</li></ul><p><b>Uses of ice</b></p><ul><li>homes: ice boxes, deliveries several times a week</li><li>essential to the {{37}} industry</li><li>meat sent long distances by {{38}}</li></ul><p><b>End of the trade</b></p><ul><li>doctors said ice from polluted lakes was {{39}}</li><li>machines made ice all year at a lower {{40}}</li></ul>",
+"answers": {"31": ["north", "northern"], "32": ["straw"], "33": ["loss"], "34": ["sawdust"], "35": ["size"], "36": ["India"], "37": ["brewing"], "38": ["rail", "railway", "train"], "39": ["unsafe"], "40": ["cost", "price"]}}
+]}
+]}
