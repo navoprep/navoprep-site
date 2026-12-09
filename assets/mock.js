@@ -1,4 +1,6 @@
-/* NavoPrep full-length SAT mock: four timed modules, a break, auto-marking and a rough 400-1600 score. */
+/* NavoPrep full-length SAT mock: four timed modules, a break, auto-marking and a 400-1600 score estimate.
+   Adaptive like Bluebook: a section's Module 2 is the harder or the easier version, depending on
+   how many Module 1 questions in that section were answered correctly (section "route" in the data). */
 (function () {
   "use strict";
   var STORE_KEY = "navoprep:results";
@@ -9,9 +11,15 @@
   startBtn.disabled = true;
   startBtn.textContent = "Loading questions...";
   var loads = [];
+  function load(url, put) {
+    loads.push(fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(put));
+  }
   test.sections.forEach(function (s) {
     s.modules.forEach(function (m, k) {
-      if (typeof m === "string") loads.push(fetch(m).then(function (r) { return r.json(); }).then(function (j) { s.modules[k] = j; }));
+      if (typeof m === "string") load(m, function (j) { s.modules[k] = j; });
+      else if (m && m.easier && m.harder) {
+        ["easier", "harder"].forEach(function (lv) { if (typeof m[lv] === "string") load(m[lv], function (j) { m[lv] = j; }); });
+      }
     });
   });
   Promise.all(loads).then(init, function () { startBtn.textContent = "Could not load the test. Please reload the page."; });
@@ -19,9 +27,15 @@
   function init() {
   startBtn.disabled = false;
   startBtn.textContent = "Start the test";
+  /* One entry per module slot. An adaptive slot holds both versions until Module 1 is marked. */
   var modules = [];
   test.sections.forEach(function (s, si) {
-    s.modules.forEach(function (m) { modules.push({ section: si, title: m.title, minutes: m.minutes, questions: m.questions }); });
+    s.modules.forEach(function (m, k) {
+      var adaptive = !!(m.easier && m.harder);
+      var shown = adaptive ? m.harder : m;
+      modules.push({ section: si, slot: k, adaptive: adaptive, versions: adaptive ? m : null, level: null,
+        title: shown.title, minutes: shown.minutes, questions: shown.questions });
+    });
   });
   var answers = modules.map(function (m) { return m.questions.map(function () { return null; }); });
   var flags = modules.map(function (m) { return m.questions.map(function () { return false; }); });
@@ -66,7 +80,36 @@
     }, 1000);
   }
 
+  /* Number of correct answers in Module 1 of a section. */
+  function firstModuleCorrect(si) {
+    var c = 0;
+    modules.forEach(function (m, i) {
+      if (m.section !== si || m.slot !== 0) return;
+      m.questions.forEach(function (q, j) { if (isRight(q, answers[i][j])) c++; });
+    });
+    return c;
+  }
+  function routeNeed(si) {
+    var s = test.sections[si];
+    if (s.route) return s.route;
+    var first = modules.filter(function (m) { return m.section === si && m.slot === 0; })[0];
+    return Math.ceil(first.questions.length * 2 / 3);
+  }
+  /* Pick the harder or easier Module 2, like Bluebook does after Module 1. */
+  function route(i) {
+    var m = modules[i];
+    if (!m || !m.adaptive || m.level) return;
+    m.firstCorrect = firstModuleCorrect(m.section);
+    m.need = routeNeed(m.section);
+    m.level = m.firstCorrect >= m.need ? "harder" : "easier";
+    var v = m.versions[m.level];
+    m.title = v.title; m.minutes = v.minutes; m.questions = v.questions;
+    answers[i] = v.questions.map(function () { return null; });
+    flags[i] = v.questions.map(function () { return false; });
+  }
+
   function renderModule(i) {
+    route(i);
     current = i;
     var m = modules[i];
     inProgress = true;
@@ -151,6 +194,7 @@
     stage.removeEventListener("change", onAnswer);
     var next = current + 1;
     if (next >= modules.length) return showResults();
+    route(next);
     var switchingSection = modules[next].section !== modules[current].section;
     var msg = timeUp ? "<p><b>Time is up</b> for " + esc(modules[current].title) + ". Your answers were saved.</p>" : "";
     if (switchingSection) {
@@ -173,7 +217,21 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* Rough section score from the share of questions answered correctly. */
+  /* Section score from the path's table (raw correct in both modules -> 200-800), or the fallback below. */
+  function fromTable(pts, x) {
+    if (x <= pts[0][0]) return pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      if (x <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }
+    }
+    return pts[pts.length - 1][1];
+  }
+  function sectionScore(si, correct, total, level) {
+    var s = test.sections[si];
+    if (level && s.scale && s.scale[level]) return Math.round(fromTable(s.scale[level], correct) / 10) * 10;
+    return scaled(correct, total);
+  }
+
+  /* Fallback for tests without score tables: rough section score from the share of questions answered correctly. */
   function scaled(correct, total) {
     var pts = [[0, 200], [0.1, 290], [0.2, 360], [0.3, 410], [0.4, 460], [0.5, 510], [0.6, 560], [0.7, 610], [0.8, 660], [0.9, 720], [0.95, 760], [1, 800]];
     var f = correct / total;
@@ -196,11 +254,11 @@
     clearInterval(tick);
     bar.hidden = true;
     if (window.NavoCalc) window.NavoCalc.detach();
-    var secRaw = test.sections.map(function () { return { c: 0, t: 0 }; });
+    var secRaw = test.sections.map(function () { return { c: 0, t: 0, parts: [], level: null }; });
     var review = "";
     modules.forEach(function (m, i) {
       var c = 0;
-      review += '<h2 class="group-title">' + esc(m.title) + "</h2>";
+      review += '<h2 class="group-title">' + esc(m.title) + (m.level ? " (" + m.level + ")" : "") + "</h2>";
       m.questions.forEach(function (q, j) {
         var v = answers[i][j], ok = isRight(q, v);
         if (ok) c++;
@@ -211,10 +269,28 @@
           (q.context ? '<div class="context">' + q.context + "</div>" : "") + '<div class="stem">' + q.stem + "</div>" +
           "<p><b>Correct answer:</b> " + right + "</p><p>" + q.explain + "</p></details>";
       });
-      secRaw[m.section].c += c;
-      secRaw[m.section].t += m.questions.length;
+      var sr = secRaw[m.section];
+      sr.c += c;
+      sr.t += m.questions.length;
+      sr.parts.push({ name: "Module " + (m.slot + 1) + (m.level ? " (" + m.level + ")" : ""), c: c, t: m.questions.length });
+      if (m.level) { sr.level = m.level; sr.firstCorrect = m.firstCorrect; sr.need = m.need; sr.firstTotal = modules.filter(function (x) { return x.section === m.section && x.slot === 0; })[0].questions.length; }
     });
-    var rw = scaled(secRaw[0].c, secRaw[0].t), ma = scaled(secRaw[1].c, secRaw[1].t), total = rw + ma;
+    var scores = secRaw.map(function (r, si) { return sectionScore(si, r.c, r.t, r.level); });
+    var rw = scores[0], ma = scores[1], total = rw + ma;
+    function splitBox(si) {
+      var r = secRaw[si];
+      return "<div><span class=\"hint\">" + esc(test.sections[si].name) + "</span><b>" + scores[si] + "</b><span class=\"hint\">" +
+        r.parts.map(function (p) { return p.name + ": " + p.c + " of " + p.t; }).join("<br>") + "</span></div>";
+    }
+    var routeNotes = secRaw.map(function (r, si) {
+      if (!r.level) return "";
+      var s = test.sections[si];
+      var cap = s.scale && s.scale.easier ? s.scale.easier[s.scale.easier.length - 1][1] : null;
+      return "<li><b>" + esc(s.name) + ":</b> you answered " + r.firstCorrect + " of " + r.firstTotal + " questions correctly in Module 1, so you got the " +
+        (r.level === "harder" ? "harder Module 2 (it takes " + r.need + " or more)." :
+          "easier Module 2 (the harder one takes " + r.need + " or more)." + (cap ? " On this path the section score stops at about " + cap + "." : "")) + "</li>";
+    }).join("");
+    var adaptive = secRaw.some(function (r) { return r.level; });
     try {
       var all = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
       var prev = all[test.id] || {};
@@ -223,9 +299,10 @@
     } catch (e) {}
     stage.innerHTML =
       '<div class="result show"><p class="hint">Estimated total score</p><div class="score">' + total + '</div>' +
-      '<div class="score-split"><div><span class="hint">Reading and Writing</span><b>' + rw + "</b><span class=\"hint\">" + secRaw[0].c + " of " + secRaw[0].t + " correct</span></div>" +
-      '<div><span class="hint">Math</span><b>' + ma + "</b><span class=\"hint\">" + secRaw[1].c + " of " + secRaw[1].t + " correct</span></div></div>" +
-      "<p>This is a rough estimate. The real digital SAT is adaptive, and the College Board scales each test differently, so your official score can be higher or lower. Use it to track your progress from one practice test to the next.</p>" +
+      '<div class="score-split">' + splitBox(0) + splitBox(1) + "</div>" +
+      (adaptive ? "<h3>Which Module 2 you got</h3><ul class=\"route-notes\">" + routeNotes + "</ul>" +
+        "<p>This is an estimate. Like the real digital SAT in Bluebook, this test is adaptive, but the College Board does not publish how many correct answers lead to the harder module or how much each question counts. NavoPrep uses approximate rules: about two-thirds right in Module 1 for the harder Module 2, and a highest section score of about 620 on the easier path.</p>" :
+        "<p>This is a rough estimate. The College Board scales each test differently, so your official score can be higher or lower. Use it to track your progress from one practice test to the next.</p>") +
       '<div class="btn-row"><a class="btn" href="#review">Review answers</a><a class="btn secondary" href="' + test.back + '">More tests</a></div></div>' +
       '<div id="review"><h2>Answer review</h2><p class="hint">Open any question to see the correct answer and an explanation. Wrong answers are marked with &#10007;.</p>' + review + "</div>";
     window.scrollTo({ top: 0, behavior: "smooth" });

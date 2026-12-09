@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free full-length SAT practice test with score estimate | NavoPrep</title>
-<meta name="description" content="Take a free full-length digital SAT practice test online: 98 questions, timed modules, automatic marking and an estimated score from 400 to 1600.">
+<title>Free full-length adaptive SAT practice test, like Bluebook | NavoPrep</title>
+<meta name="description" content="Take a free full-length adaptive digital SAT practice test online. Module 2 gets harder or easier based on Module 1, like in Bluebook, with the Desmos calculator and a 400-1600 score estimate.">
 <link rel="canonical" href="https://navoprep.github.io/tests/sat-full-1.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NavoPrep">
-<meta property="og:title" content="Free full-length SAT practice test with score estimate | NavoPrep">
-<meta property="og:description" content="Take a free full-length digital SAT practice test online: 98 questions, timed modules, automatic marking and an estimated score from 400 to 1600.">
+<meta property="og:title" content="Free full-length adaptive SAT practice test, like Bluebook | NavoPrep">
+<meta property="og:description" content="Take a free full-length adaptive digital SAT practice test online. Module 2 gets harder or easier based on Module 1, like in Bluebook, with the Desmos calculator and a 400-1600 score estimate.">
 <meta property="og:url" content="https://navoprep.github.io/tests/sat-full-1.html">
 <meta name="theme-color" content="#0A7466">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -27,18 +27,19 @@
 <div class="test-head" id="mock-intro">
 <span class="tag">Full-length SAT</span>
 <h1>SAT full practice test 1</h1>
-<p>A complete digital SAT practice test with automatic marking and an estimated score from 400 to 1600.</p>
+<p>A complete digital SAT practice test with automatic marking and an estimated score from 400 to 1600. It is adaptive, like the real test in Bluebook.</p>
 <ul>
 <li>Reading and Writing: 2 modules, 27 questions each, 32 minutes each</li>
 <li>10-minute break</li>
 <li>Math: 2 modules, 22 questions each, 35 minutes each. The Desmos graphing calculator from the real test is built in.</li>
 </ul>
+<p>How the adaptive part works: in each section, your Module 1 result decides which Module 2 you get. Answer about two-thirds of Module 1 correctly and Module 2 is the harder one, which is the only way to the top scores. Otherwise you get the easier Module 2, and the section score stops at about 620. As on test day, you will not see which version you got until the results.</p>
 <p>Each module has its own timer. When time runs out, the module is submitted and the next one is ready to start. You cannot go back to a module you have submitted. Set aside about 2.5 hours, and do not reload the page during the test.</p>
 <button class="btn" id="mock-start" type="button">Start the test</button>
 </div>
 <div class="test-bar" id="mock-bar" hidden><span><span class="timer" id="mock-timer">32:00</span> <span class="mock-title" id="mock-title"></span></span><span class="progress-text" id="mock-progress"></span></div>
 <div id="mock-stage"></div>
-<script type="application/json" id="mock-data">{"id": "sat-full-1", "back": "../sat-practice-tests.html", "breakMinutes": 10, "sections": [{"name": "Reading and Writing", "modules": ["../assets/data/sat-full-1-rw1.json", "../assets/data/sat-full-1-rw2.json"]}, {"name": "Math", "modules": ["../assets/data/sat-full-1-math1.json", "../assets/data/sat-full-1-math2.json"]}]}</script>
+<script type="application/json" id="mock-data">{"id": "sat-full-1", "back": "../sat-practice-tests.html", "breakMinutes": 10, "sections": [{"name": "Reading and Writing", "route": 18, "modules": ["../assets/data/sat-full-1-rw1.json", {"harder": "../assets/data/sat-full-1-rw2.json", "easier": "../assets/data/sat-full-1-rw2-easy.json"}], "scale": {"harder": [[18, 470], [24, 520], [30, 570], [36, 620], [42, 680], [48, 740], [51, 770], [54, 800]], "easier": [[0, 200], [6, 260], [12, 330], [18, 390], [24, 440], [30, 490], [36, 540], [40, 580], [44, 620]]}}, {"name": "Math", "route": 15, "modules": ["../assets/data/sat-full-1-math1.json", {"harder": "../assets/data/sat-full-1-math2.json", "easier": "../assets/data/sat-full-1-math2-easy.json"}], "scale": {"harder": [[15, 470], [20, 520], [25, 580], [30, 640], [35, 700], [40, 760], [42, 780], [44, 800]], "easier": [[0, 200], [5, 270], [10, 340], [15, 400], [20, 450], [25, 500], [30, 550], [33, 580], [36, 620]]}}]}</script>
 <noscript><p>This test needs JavaScript to time and mark your answers.</p></noscript>
 </main>
 <footer class="site-footer"><div class="wrap">
@@ -47,6 +48,6 @@
 </div></footer>
 <script src="../assets/calc.js" defer></script>
 <script src="../assets/app.js" defer></script>
-<script src="../assets/mock.js" defer></script>
+<script src="../assets/mock.js?v=2" defer></script>
 </body>
 </html>
