@@ -73,14 +73,16 @@
     bar.hidden = false;
     titleEl.textContent = m.title;
     var html = '<div class="mock-nav" id="mock-nav" aria-label="Question navigator"></div>';
-    if (test.sections[m.section].name === "Math") {
+    var isMath = test.sections[m.section].name === "Math";
+    if (window.NavoCalc) { if (isMath) window.NavoCalc.attach(bar); else window.NavoCalc.detach(); }
+    if (isMath) {
       html += '<details class="refsheet"><summary>Math reference sheet</summary><ul>' +
         "<li>Circle: A = &pi;r&sup2;, C = 2&pi;r. A circle has 360&deg; (2&pi; radians).</li>" +
         "<li>Rectangle: A = lw. Triangle: A = &frac12;bh. Pythagorean theorem: c&sup2; = a&sup2; + b&sup2;.</li>" +
         "<li>Special right triangles: 30&deg;-60&deg;-90&deg; sides x, x&radic;3, 2x. 45&deg;-45&deg;-90&deg; sides s, s, s&radic;2.</li>" +
         "<li>Box: V = lwh. Cylinder: V = &pi;r&sup2;h. Sphere: V = (4/3)&pi;r&sup3;. Cone: V = (1/3)&pi;r&sup2;h. Pyramid: V = (1/3)lwh.</li>" +
         "<li>The angles of a triangle add up to 180&deg;.</li></ul>" +
-        '<p>A calculator is allowed on every Math question. You can open the free <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Desmos calculator</a> in a new tab.</p></details>';
+        '<p>A calculator is allowed on every Math question. Press Calculator in the bar at the top to open the Desmos graphing calculator, the same one the digital SAT uses. You can move it, make it bigger, and close it without losing your work.</p></details>';
     }
     m.questions.forEach(function (q, j) {
       html += '<div class="q" id="mq' + j + '"><div class="q-top"><span class="num">Question ' + (j + 1) + " of " + m.questions.length + '</span>' +
@@ -193,6 +195,7 @@
     inProgress = false;
     clearInterval(tick);
     bar.hidden = true;
+    if (window.NavoCalc) window.NavoCalc.detach();
     var secRaw = test.sections.map(function () { return { c: 0, t: 0 }; });
     var review = "";
     modules.forEach(function (m, i) {
