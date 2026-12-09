@@ -116,6 +116,7 @@
     route(i);
     current = i;
     var m = modules[i];
+    m.startedAt = Date.now();
     inProgress = true;
     bar.hidden = false;
     titleEl.textContent = m.title;
@@ -267,6 +268,8 @@
 
   function endModule(timeUp) {
     clearInterval(tick);
+    var done = modules[current];
+    if (done.startedAt) done.used = Math.min(done.minutes * 60, Math.round((Date.now() - done.startedAt) / 1000));
     stage.removeEventListener("input", onAnswer);
     stage.removeEventListener("change", onAnswer);
     stage.removeEventListener("click", onClick);
@@ -333,13 +336,15 @@
     bar.hidden = true;
     if (window.NavoCalc) window.NavoCalc.detach();
     var secRaw = test.sections.map(function () { return { c: 0, t: 0, parts: [], level: null }; });
-    var review = "";
+    var review = "", keyRows = [];
     modules.forEach(function (m, i) {
-      var c = 0;
+      var c = 0, rows = [];
+      keyRows.push({ section: test.sections[m.section].name, slot: m.slot + 1, level: m.level, title: m.title, minutes: m.minutes, used: m.used, rows: rows });
       review += '<h2 class="group-title">' + esc(m.title) + (m.level ? " (" + m.level + ")" : "") + "</h2>";
       m.questions.forEach(function (q, j) {
         var v = answers[i][j], ok = isRight(q, v);
         if (ok) c++;
+        rows.push({ n: j + 1, right: q.type === "input" ? q.answer[0] : "ABCD"[q.answer], yours: v === null ? "" : (q.type === "input" ? String(v) : "ABCD"[v]), status: v === null ? "omitted" : ok ? "correct" : "incorrect" });
         var yours = v === null ? "no answer" : (q.type === "input" ? esc(v) : "ABCD"[v] + ". " + q.options[v]);
         var right = q.type === "input" ? esc(q.answer[0]) : "ABCD"[q.answer] + ". " + q.options[q.answer];
         review += '<details class="q review ' + (ok ? "ok" : "no") + '"><summary><span class="mark">' + (ok ? "&#10003;" : "&#10007;") + "</span> Question " + (j + 1) +
@@ -351,6 +356,7 @@
       sr.c += c;
       sr.t += m.questions.length;
       sr.parts.push({ name: "Module " + (m.slot + 1) + (m.level ? " (" + m.level + ")" : ""), c: c, t: m.questions.length });
+      keyRows[keyRows.length - 1].c = c;
       if (m.level) { sr.level = m.level; sr.firstCorrect = m.firstCorrect; sr.need = m.need; sr.firstTotal = modules.filter(function (x) { return x.section === m.section && x.slot === 0; })[0].questions.length; }
     });
     var scores = secRaw.map(function (r, si) { return sectionScore(si, r.c, r.t, r.level); });
@@ -381,9 +387,116 @@
       (adaptive ? "<h3>Which Module 2 you got</h3><ul class=\"route-notes\">" + routeNotes + "</ul>" +
         "<p>This is an estimate. Like the real digital SAT in Bluebook, this test is adaptive, but the College Board does not publish how many correct answers lead to the harder module or how much each question counts. NavoPrep uses approximate rules: about two-thirds right in Module 1 for the harder Module 2, and a highest section score of about 620 on the easier path.</p>" :
         "<p>This is a rough estimate. The College Board scales each test differently, so your official score can be higher or lower. Use it to track your progress from one practice test to the next.</p>") +
+      reportBoxHtml() +
       '<div class="btn-row"><a class="btn" href="#review">Review answers</a><a class="btn secondary" href="' + test.back + '">More tests</a></div></div>' +
       '<div id="review"><h2>Answer review</h2><p class="hint">Open any question to see the correct answer and an explanation. Wrong answers are marked with &#10007;.</p>' + review + "</div>";
     window.scrollTo({ top: 0, behavior: "smooth" });
+    var plainNotes = secRaw.map(function (r, si) {
+      if (!r.level) return null;
+      var s = test.sections[si];
+      return s.name + ": " + r.firstCorrect + " of " + r.firstTotal + " correct in Module 1, so the " + r.level + " Module 2 (the harder one takes " + r.need + " or more).";
+    }).filter(Boolean);
+    lastReport = {
+      total: total,
+      sections: secRaw.map(function (r, si) { return { name: test.sections[si].name, score: scores[si], c: r.c, t: r.t, level: r.level }; }),
+      modules: keyRows, notes: plainNotes, finished: new Date()
+    };
+    wireReport();
+  }
+
+  /* PDF score report in the spirit of the Bluebook practice score report, built in the browser with pdfmake. */
+  var lastReport = null, STUDENT_KEY = "navoprep:student";
+  var PDF_LIBS = ["https://cdn.jsdelivr.net/npm/pdfmake@0.2.20/build/pdfmake.min.js", "https://cdn.jsdelivr.net/npm/pdfmake@0.2.20/build/vfs_fonts.js"];
+  function reportBoxHtml() {
+    var st = {};
+    try { st = JSON.parse(localStorage.getItem(STUDENT_KEY)) || {}; } catch (e) {}
+    function f(id, label, val, ac) {
+      return '<label style="display:flex;flex-direction:column;gap:4px;flex:1 1 180px;text-align:left"><span class="hint">' + label + '</span><input type="text" id="' + id + '" value="' + esc(val || "") + '" autocomplete="' + ac + '" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:inherit;font:inherit"></label>';
+    }
+    return '<div class="report-box" style="margin:28px 0 8px;padding:20px;border:1px solid var(--line,#333);border-radius:14px;text-align:left">' +
+      "<h3 style=\"margin-top:0\">Score report (PDF)</h3>" +
+      '<p class="hint">Enter the student’s name. The PDF has the scores, Module 1 and Module 2 results, time used and the full answer key, like the Bluebook score report.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0">' + f("rep-first", "First name", st.first, "given-name") + f("rep-last", "Last name", st.last, "family-name") +
+      f("rep-school", "School or learning center (optional)", st.school, "organization") + "</div>" +
+      '<button class="btn" id="rep-pdf" type="button">Download PDF report</button> <span class="hint" id="rep-msg" role="status"></span></div>';
+  }
+  function loadScript(src) {
+    return new Promise(function (ok, bad) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+  }
+  function wireReport() {
+    var btn = document.getElementById("rep-pdf");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var msg = document.getElementById("rep-msg");
+      var st = { first: document.getElementById("rep-first").value.trim(), last: document.getElementById("rep-last").value.trim(), school: document.getElementById("rep-school").value.trim() };
+      if (!st.first || !st.last) { msg.textContent = "Please enter the first and last name."; return; }
+      try { localStorage.setItem(STUDENT_KEY, JSON.stringify(st)); } catch (e) {}
+      btn.disabled = true; msg.textContent = "Preparing the PDF...";
+      var ready = window.pdfMake && window.pdfMake.vfs ? Promise.resolve() : loadScript(PDF_LIBS[0]).then(function () { return loadScript(PDF_LIBS[1]); });
+      ready.then(function () {
+        /* Roboto has no ʻ/ʼ (Uzbek oʻ, gʻ): print them as typographic quotes. */
+        var fix = function (t) { return t.replace(/[ʻʽ`]/g, "‘").replace(/[ʼʹ]/g, "’"); };
+        st = { first: fix(st.first), last: fix(st.last), school: fix(st.school) };
+        var name = st.first + " " + st.last;
+        var file = ("NavoPrep " + testName() + " " + st.last + " " + st.first).replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_|_$/g, "") + ".pdf";
+        window.pdfMake.createPdf(reportDoc(st, name)).download(file);
+        msg.textContent = "Done. The report is saved as " + file + ".";
+      }).catch(function () { msg.textContent = "Could not load the PDF tool. Check your internet connection and try again."; })
+        .then(function () { btn.disabled = false; });
+    });
+  }
+  function testName() { var h = document.querySelector("main h1"); return h ? h.textContent.trim() : "SAT practice test"; }
+  function mmss(s) { if (s == null) return "–"; var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+  function reportDoc(st, name) {
+    var R = lastReport, GOLD = "#ae9357", INK = "#14141a", MUTED = "#6b6b75", LINE = "#d9d9de";
+    var when = R.finished.toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    var d = R.finished, pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var reportId = "NP-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + "-" + (test.id || "sat").replace(/\D/g, "");
+    function bar(score, lo, hi, w) {
+      var x = w * (score - lo) / (hi - lo);
+      return { canvas: [{ type: "rect", x: 0, y: 0, w: w, h: 7, r: 3.5, color: "#e8e8ec" }, { type: "rect", x: 0, y: 0, w: Math.max(7, x), h: 7, r: 3.5, color: GOLD }], margin: [0, 6, 0, 2] };
+    }
+    var info = [["Student", name], ["Test", testName()], ["Date taken", when], ["Report ID", reportId]];
+    if (st.school) info.splice(1, 0, ["School or center", st.school]);
+    var content = [
+      { text: "SAT Practice Score Report", fontSize: 22, bold: true, color: INK, margin: [0, 0, 0, 2] },
+      { text: "Full-length adaptive digital SAT practice test", color: MUTED, margin: [0, 0, 0, 14] },
+      { table: { widths: [110, "*"], body: info.map(function (r) { return [{ text: r[0], color: MUTED }, { text: r[1], bold: r[0] === "Student" }]; }) }, layout: "noBorders", margin: [0, 0, 0, 16] },
+      { table: { widths: ["*"], body: [[{ stack: [
+        { text: "TOTAL SCORE", fontSize: 9, color: "#c9c9d1", characterSpacing: 1.5 },
+        { text: String(R.total), fontSize: 44, bold: true, color: "#ffffff", margin: [0, 2, 0, 0] },
+        { text: "400–1600", fontSize: 9, color: "#c9c9d1" }], fillColor: INK, margin: [16, 12, 16, 12] }]] }, layout: "noBorders", margin: [0, 0, 0, 14] },
+      { columns: R.sections.map(function (s) {
+        return { stack: [{ text: s.name.toUpperCase(), fontSize: 9, color: MUTED, characterSpacing: 1 }, { text: String(s.score), fontSize: 26, bold: true, color: INK },
+          bar(s.score, 200, 800, 220), { columns: [{ text: "200", fontSize: 8, color: MUTED }, { text: "800", fontSize: 8, color: MUTED, alignment: "right", width: 220 - 30 }], width: 220 },
+          { text: s.c + " of " + s.t + " questions correct", fontSize: 9, color: MUTED, margin: [0, 4, 0, 0] }] };
+      }), columnGap: 30, margin: [0, 0, 0, 18] },
+      { text: "Modules", fontSize: 13, bold: true, margin: [0, 0, 0, 6] },
+      { table: { headerRows: 1, widths: ["*", 70, 70, 80], body: [[th("Module"), th("Version"), th("Correct"), th("Time used")]].concat(R.modules.map(function (m) {
+        return [m.section + ", Module " + m.slot, m.level ? cap(m.level) : "Standard", m.c + " of " + m.rows.length, mmss(m.used) + " of " + m.minutes + ":00"];
+      })) }, layout: grid(), margin: [0, 0, 0, 14] }
+    ];
+    if (R.notes.length) content.push({ text: "Which Module 2 the student got", fontSize: 13, bold: true, margin: [0, 0, 0, 4] }, { ul: R.notes, margin: [0, 0, 0, 14] });
+    content.push({ text: "This is a practice estimate made by NavoPrep, not an official score. It is not from the College Board and is not endorsed by it. SAT is a trademark registered by the College Board. Real scores are scaled differently on each test, so an official score can be higher or lower.", fontSize: 8, color: MUTED });
+    R.modules.forEach(function (m, k) {
+      content.push({ text: m.section + ": Module " + m.slot + (m.level ? " (" + m.level + ")" : ""), fontSize: 14, bold: true, pageBreak: "before", margin: [0, 0, 0, 2] },
+        { text: m.c + " of " + m.rows.length + " correct", color: MUTED, margin: [0, 0, 0, 6] },
+        { table: { headerRows: 1, widths: [50, "*", "*", 80], body: [[th("Question"), th("Correct answer"), th("Student’s answer"), th("Result")]].concat(m.rows.map(function (r) {
+          var col = r.status === "correct" ? "#1f7a3a" : r.status === "incorrect" ? "#b3261e" : MUTED;
+          return [String(r.n), { text: r.right, bold: true }, r.yours || { text: "Omitted", color: MUTED }, { text: cap(r.status), color: col, bold: r.status !== "omitted" }];
+        })) }, layout: grid() });
+    });
+    return {
+      pageSize: "A4", pageMargins: [40, 64, 40, 48],
+      info: { title: "SAT practice score report: " + name, author: "NavoPrep", subject: testName() },
+      header: function () { return { columns: [{ text: [{ text: "Navo", bold: true, color: INK }, { text: "Prep", bold: true, color: GOLD }], fontSize: 15 }, { text: "navoprep.github.io", alignment: "right", fontSize: 9, color: MUTED, margin: [0, 4, 0, 0] }], margin: [40, 26, 40, 0] }; },
+      footer: function (cur, count) { return { columns: [{ text: "NavoPrep · SAT practice score report · " + name, fontSize: 8, color: MUTED }, { text: "Page " + cur + " of " + count, alignment: "right", fontSize: 8, color: MUTED }], margin: [40, 16, 40, 0] }; },
+      content: content,
+      defaultStyle: { font: "Roboto", fontSize: 10, color: INK, lineHeight: 1.15 }
+    };
+    function th(t) { return { text: t, bold: true, fontSize: 9, color: MUTED }; }
+    function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+    function grid() { return { hLineWidth: function (i) { return i === 0 ? 0 : 0.5; }, vLineWidth: function () { return 0; }, hLineColor: function () { return LINE; }, paddingTop: function () { return 4; }, paddingBottom: function () { return 4; } }; }
   }
 
   startBtn.addEventListener("click", function () {
