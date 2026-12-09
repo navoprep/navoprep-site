@@ -2,6 +2,10 @@
 (function () {
   "use strict";
 
+  /* Dark browser bar on phones, to match the dark theme */
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", "#040406");
+
   var STORE_KEY = "navoprep:results";
 
   function loadResults() {
