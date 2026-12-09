@@ -27,7 +27,7 @@
     var results = loadResults();
     document.querySelectorAll("[data-best]").forEach(function (el) {
       var r = results[el.getAttribute("data-best")];
-      if (r && r.scaled) el.textContent = "Your best: " + r.best + " (" + r.tries + (r.tries === 1 ? " try" : " tries") + ")";
+      if (r && r.scaled) el.textContent = "Your best: " + r.best + (r.max ? "/" + r.max : "") + " (" + r.tries + (r.tries === 1 ? " try" : " tries") + ")";
       else if (r) el.textContent = "Your best: " + r.best + "/" + r.total + " (" + r.tries + (r.tries === 1 ? " try" : " tries") + ")";
     });
   }
@@ -124,6 +124,7 @@
       startBtn.closest(".start-box").hidden = true;
       root.hidden = false;
       bar.hidden = false;
+      if (test.calculator && window.NavoCalc) window.NavoCalc.attach(bar);
       timerEl.textContent = fmt(secondsLeft);
       updateProgress();
       tick = setInterval(function () {
