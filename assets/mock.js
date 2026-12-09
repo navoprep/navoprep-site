@@ -108,6 +108,10 @@
     flags[i] = v.questions.map(function () { return false; });
   }
 
+  /* Bluebook-style view: one question at a time, Back / Next, a question navigator,
+     Mark for Review and an answer eliminator (ABC). */
+  var pos = 0, onReview = false, elimOn = false, struck = [];
+
   function renderModule(i) {
     route(i);
     current = i;
@@ -115,9 +119,10 @@
     inProgress = true;
     bar.hidden = false;
     titleEl.textContent = m.title;
-    var html = '<div class="mock-nav" id="mock-nav" aria-label="Question navigator"></div>';
+    struck[i] = struck[i] || m.questions.map(function () { return []; });
     var isMath = test.sections[m.section].name === "Math";
     if (window.NavoCalc) { if (isMath) window.NavoCalc.attach(bar); else window.NavoCalc.detach(); }
+    var html = '<div class="bb">';
     if (isMath) {
       html += '<details class="refsheet"><summary>Math reference sheet</summary><ul>' +
         "<li>Circle: A = &pi;r&sup2;, C = 2&pi;r. A circle has 360&deg; (2&pi; radians).</li>" +
@@ -125,34 +130,110 @@
         "<li>Special right triangles: 30&deg;-60&deg;-90&deg; sides x, x&radic;3, 2x. 45&deg;-45&deg;-90&deg; sides s, s, s&radic;2.</li>" +
         "<li>Box: V = lwh. Cylinder: V = &pi;r&sup2;h. Sphere: V = (4/3)&pi;r&sup3;. Cone: V = (1/3)&pi;r&sup2;h. Pyramid: V = (1/3)lwh.</li>" +
         "<li>The angles of a triangle add up to 180&deg;.</li></ul>" +
-        '<p>A calculator is allowed on every Math question. Press Calculator in the bar at the top to open the Desmos graphing calculator, the same one the digital SAT uses. You can move it, make it bigger, and close it without losing your work.</p></details>';
+        '<p>A calculator is allowed on every Math question. Press Calculator in the bar at the top to open the Desmos graphing calculator, the same one the digital SAT uses.</p></details>';
     }
-    m.questions.forEach(function (q, j) {
-      html += '<div class="q" id="mq' + j + '"><div class="q-top"><span class="num">Question ' + (j + 1) + " of " + m.questions.length + '</span>' +
-        '<label class="flag"><input type="checkbox" data-flag="' + j + '"> Mark for review</label></div>';
-      if (q.context) html += '<div class="context">' + q.context + "</div>";
-      html += '<div class="stem">' + q.stem + "</div>";
-      if (q.type === "input") {
-        html += '<input type="text" data-q="' + j + '" autocomplete="off" inputmode="text" aria-label="Your answer to question ' + (j + 1) + '"><p class="hint">Type a number. Fractions like 7/2 and decimals like 3.5 are both fine. Use - for negative numbers.</p>';
-      } else {
-        html += '<div class="opts">';
-        q.options.forEach(function (o, k) {
-          html += '<label class="opt"><input type="radio" name="mq' + j + '" data-q="' + j + '" value="' + k + '"><span class="letter">' + "ABCD"[k] + "</span><span>" + o + "</span></label>";
-        });
-        html += "</div>";
-      }
-      html += "</div>";
-    });
-    var last = i === modules.length - 1;
-    html += '<div class="submit-row"><button class="btn" id="mod-submit" type="button">' + (last ? "Finish the test" : "Submit this module") + "</button></div>" +
-      '<p class="hint">After you submit a module you cannot go back to it, just like on the real digital SAT.</p>';
+    html += '<div class="bb-q" id="bb-q"></div>' +
+      '<div class="bb-pop" id="bb-pop" hidden></div>' +
+      '<div class="bb-foot"><button class="btn secondary" id="bb-back" type="button">Back</button>' +
+      '<button class="bb-navbtn" id="bb-navbtn" type="button" aria-expanded="false" aria-controls="bb-pop"></button>' +
+      '<button class="btn" id="bb-next" type="button">Next</button></div></div>';
     stage.innerHTML = html;
-    drawNav();
     stage.addEventListener("input", onAnswer);
     stage.addEventListener("change", onAnswer);
-    document.getElementById("mod-submit").addEventListener("click", submitClick);
+    stage.addEventListener("click", onClick);
+    showQuestion(0);
     startTimer(m.minutes * 60, function () { endModule(true); });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showQuestion(j) {
+    var m = modules[current], q = m.questions[j], isMath = test.sections[m.section].name === "Math";
+    pos = j; onReview = false;
+    var split = q.context && !isMath;
+    var a = answers[current][j], s = struck[current][j];
+    var h = '<div class="bb-layout' + (split ? " split" : "") + '">';
+    if (split) h += '<div class="bb-pass">' + q.context + "</div>";
+    h += '<div class="bb-main q" id="mq' + j + '"><div class="bb-head"><span class="bb-num">' + (j + 1) + "</span>" +
+      '<label class="bb-flag"><input type="checkbox" data-flag="' + j + '"' + (flags[current][j] ? " checked" : "") + "> Mark for Review</label>" +
+      (q.type === "input" ? "" : '<button type="button" class="bb-elim' + (elimOn ? " on" : "") + '" aria-pressed="' + elimOn + '" title="Cross out answer choices">ABC</button>') + "</div>";
+    if (q.context && !split) h += '<div class="context">' + q.context + "</div>";
+    h += '<div class="stem">' + q.stem + "</div>";
+    if (q.type === "input") {
+      h += '<input type="text" data-q="' + j + '" autocomplete="off" value="' + (a === null ? "" : esc(a)) + '" aria-label="Your answer to question ' + (j + 1) + '"><p class="hint">Type a number. Fractions like 7/2 and decimals like 3.5 are both fine. Use - for negative numbers.</p>';
+    } else {
+      h += '<div class="opts' + (elimOn ? " elim" : "") + '">';
+      q.options.forEach(function (o, k) {
+        var off = s.indexOf(k) >= 0;
+        h += '<div class="bb-opt' + (off ? " struck" : "") + '"><label class="opt"><input type="radio" name="mq' + j + '" data-q="' + j + '" value="' + k + '"' + (a === k ? " checked" : "") + '><span class="letter">' + "ABCD"[k] + "</span><span>" + o + "</span></label>" +
+          '<button type="button" class="bb-x" data-x="' + k + '" aria-label="' + (off ? "Undo cross-out of " : "Cross out ") + "ABCD"[k] + '">' + (off ? "Undo" : "ABCD"[k]) + "</button></div>";
+      });
+      h += "</div>";
+    }
+    h += "</div></div>";
+    document.getElementById("bb-q").innerHTML = h;
+    document.getElementById("bb-back").disabled = j === 0;
+    document.getElementById("bb-next").textContent = "Next";
+    closePop();
+    drawNav();
+    window.scrollTo({ top: 0 });
+  }
+
+  function showReview() {
+    var m = modules[current], left = 0, flagged = 0;
+    onReview = true;
+    answers[current].forEach(function (v, j) { if (v === null) left++; if (flags[current][j]) flagged++; });
+    document.getElementById("bb-q").innerHTML = '<div class="bb-review"><h2>Check your work</h2>' +
+      "<p>You can still go back to any question in this module before you move on. Choose a question below to open it.</p>" +
+      '<p class="hint">' + (left ? left + " unanswered" : "Every question is answered") + (flagged ? ", " + flagged + " marked for review" : "") + ".</p>" +
+      gridHtml() + "</div>";
+    document.getElementById("bb-back").disabled = false;
+    document.getElementById("bb-next").textContent = current === modules.length - 1 ? "Finish the test" : "Submit this module";
+    closePop();
+    drawNav();
+    window.scrollTo({ top: 0 });
+  }
+
+  function gridHtml() {
+    var h = '<div class="mock-nav bb-grid">';
+    answers[current].forEach(function (v, j) {
+      h += '<button type="button" data-go="' + j + '" class="' + (v !== null ? "answered" : "") + (flags[current][j] ? " flagged" : "") + (!onReview && j === pos ? " here" : "") + '">' + (j + 1) + "</button>";
+    });
+    return h + '</div><p class="hint bb-key"><span class="k answered"></span> answered <span class="k"></span> unanswered <span class="k flagged"></span> marked for review</p>';
+  }
+
+  function closePop() {
+    var p = document.getElementById("bb-pop"), b = document.getElementById("bb-navbtn");
+    if (p) p.hidden = true;
+    if (b) b.setAttribute("aria-expanded", "false");
+  }
+
+  function onClick(e) {
+    var t = e.target.closest("button");
+    if (!t || !stage.contains(t)) return;
+    if (t.id === "bb-next") {
+      if (onReview) return endModule(false);
+      if (pos < modules[current].questions.length - 1) showQuestion(pos + 1); else showReview();
+    } else if (t.id === "bb-back") {
+      if (onReview) showQuestion(modules[current].questions.length - 1); else if (pos > 0) showQuestion(pos - 1);
+    } else if (t.id === "bb-navbtn") {
+      var p = document.getElementById("bb-pop"), open = p.hidden;
+      if (open) p.innerHTML = '<div class="bb-pop-head"><b>' + esc(modules[current].title) + '</b><button type="button" class="bb-close" aria-label="Close">&times;</button></div>' + gridHtml() +
+        '<button type="button" class="btn secondary bb-toreview">Go to review page</button>';
+      p.hidden = !open;
+      t.setAttribute("aria-expanded", String(open));
+    } else if (t.classList.contains("bb-close")) {
+      closePop();
+    } else if (t.classList.contains("bb-toreview")) {
+      showReview();
+    } else if (t.hasAttribute("data-go")) {
+      showQuestion(Number(t.getAttribute("data-go")));
+    } else if (t.classList.contains("bb-elim")) {
+      elimOn = !elimOn;
+      showQuestion(pos);
+    } else if (t.hasAttribute("data-x")) {
+      var k = Number(t.getAttribute("data-x")), s = struck[current][pos], at = s.indexOf(k);
+      if (at >= 0) s.splice(at, 1); else { s.push(k); if (answers[current][pos] === k) answers[current][pos] = null; }
+      showQuestion(pos);
+    }
   }
 
   function onAnswer(e) {
@@ -160,38 +241,35 @@
     if (t.hasAttribute("data-flag")) { flags[current][Number(t.getAttribute("data-flag"))] = t.checked; drawNav(); return; }
     if (!t.hasAttribute("data-q")) return;
     var j = Number(t.getAttribute("data-q"));
-    answers[current][j] = t.type === "radio" ? Number(t.value) : (t.value.trim() || null);
+    if (t.type === "radio") {
+      var k = Number(t.value), s = struck[current][j], at = s.indexOf(k);
+      answers[current][j] = k;
+      if (at >= 0) { s.splice(at, 1); showQuestion(j); return; }
+    } else answers[current][j] = t.value.trim() || null;
     drawNav();
   }
 
   function drawNav() {
-    var nav = document.getElementById("mock-nav");
-    if (!nav) return;
-    var a = answers[current], f = flags[current], done = 0, h = "";
-    a.forEach(function (v, j) {
-      if (v !== null) done++;
-      h += '<a href="#mq' + j + '" class="' + (v !== null ? "answered" : "") + (f[j] ? " flagged" : "") + '">' + (j + 1) + "</a>";
-    });
-    nav.innerHTML = h;
+    var a = answers[current], done = 0;
+    a.forEach(function (v) { if (v !== null) done++; });
+    var b = document.getElementById("bb-navbtn");
+    if (b) b.innerHTML = (onReview ? "Review page" : "Question " + (pos + 1) + " of " + a.length) + ' <span aria-hidden="true">&#9662;</span>';
     document.getElementById("mock-progress").textContent = done + " of " + a.length + " answered";
   }
 
-  function submitClick() {
-    var btn = document.getElementById("mod-submit");
-    var left = answers[current].filter(function (v) { return v === null; }).length;
-    var flagged = flags[current].filter(Boolean).length;
-    if ((left || flagged) && !btn.dataset.armed) {
-      btn.dataset.armed = "1";
-      btn.textContent = (left ? left + " unanswered" : "") + (left && flagged ? ", " : "") + (flagged ? flagged + " marked for review" : "") + ". Click again to submit";
-      return;
-    }
-    endModule(false);
-  }
+  document.addEventListener("keydown", function (e) {
+    if (!inProgress || !document.getElementById("bb-q") || e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" && e.target.type === "text" || tag === "textarea") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); document.getElementById("bb-next").click(); }
+    if (e.key === "ArrowLeft" && !document.getElementById("bb-back").disabled) { e.preventDefault(); document.getElementById("bb-back").click(); }
+  });
 
   function endModule(timeUp) {
     clearInterval(tick);
     stage.removeEventListener("input", onAnswer);
     stage.removeEventListener("change", onAnswer);
+    stage.removeEventListener("click", onClick);
     var next = current + 1;
     if (next >= modules.length) return showResults();
     route(next);
