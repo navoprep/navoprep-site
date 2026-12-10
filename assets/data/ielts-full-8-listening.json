@@ -1,0 +1,108 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a man phoning a car hire company.", "names": {"F1": "Car hire company", "M1": "Man"},
+"script": [
+["F1", "Good morning, Coastline Car Hire. How can I help?"],
+["M1", "Hi. I’d like to hire a car next month, please."],
+["F1", "Certainly. What date would you like to pick it up?"],
+["M1", "Monday the third of August."],
+["F1", "And for how many days?"],
+["M1", "I was thinking a week, but actually I’ll only need it for four days. I’m taking the train back."],
+["F1", "Four days, from the third. What kind of car would you like?"],
+["M1", "Something small. And it needs to be an automatic. I haven’t driven a manual car for years."],
+["F1", "No problem. Will you need any extras?"],
+["M1", "Yes, a child seat. My daughter is coming with me. She’s four."],
+["F1", "I’ll add that. And may I ask the driver’s age? There’s an extra charge for drivers under twenty-five."],
+["M1", "I’m twenty-four, I’m afraid. I’ll be twenty-five in September."],
+["F1", "That’s OK, it just adds a small fee. Where would you like to pick the car up? We have offices in the city centre and at the airport."],
+["M1", "At the airport, please. I’m flying in that morning."],
+["F1", "Fine. So, for a small automatic, the price is thirty-eight pounds a day, plus the young driver fee and the child seat."],
+["M1", "And what about insurance?"],
+["F1", "Basic insurance is included, but you’d pay the first eight hundred pounds of any damage. Full insurance removes that, for an extra twelve pounds a day."],
+["M1", "I’ll take the full insurance. I’d rather not worry."],
+["F1", "Sensible. Can I take your name?"],
+["M1", "Daniel Quigley. Q, U, I, G, L, E, Y."],
+["F1", "Thank you, Mr Quigley. And how would you like to pay? We accept card or bank transfer."],
+["M1", "By card, please."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Coastline Car Hire: booking</h4><p>Pick-up date: Monday {{1}} August</p><p>Number of days: {{2}}</p><p>Car: small, {{3}}</p><p>Extra: a {{4}} seat</p><p>Driver’s age: {{5}}</p><p>Pick-up location: the {{6}}</p><p>Price: £{{7}} per day, plus extras</p><p>Insurance: {{8}}</p><p>Name: Daniel {{9}}</p><p>Payment by {{10}}</p>",
+"answers": {"1": ["3", "3rd", "third"], "2": ["4", "four"], "3": ["automatic"], "4": ["child"], "5": ["24", "twenty-four"], "6": ["airport"], "7": ["38", "thirty-eight"], "8": ["full"], "9": ["Quigley"], "10": ["card"]}}
+]},
+{"title": "Part 2", "intro": "You will hear a speaker at a university open day talking about student accommodation.", "names": {"F2": "Accommodation officer"},
+"script": [
+["F2", "Hello, everyone. I’m going to give you an overview of student accommodation here, because it’s one of the things new students worry about most."],
+["F2", "First, the good news. Every first-year student who applies by the deadline of the thirtieth of June is guaranteed a room in one of our halls. If you apply later, we’ll still try to find you a place, but we can’t promise."],
+["F2", "Rooms are allocated by a computer system, which takes your preferences into account, but you can’t choose a particular room, and you can’t choose your flatmates in the first year."],
+["F2", "Rent is paid in three instalments, one at the start of each term. All rents include heating, electricity and internet, so there are no extra bills."],
+["F2", "Let me tell you about our five halls. Riverside Hall is the newest. It opened only last year, and all its rooms have their own bathroom. It’s also the most expensive."],
+["F2", "Oak House is the cheapest hall. The rooms are smaller, and students share bathrooms and kitchens, but it’s very friendly and popular."],
+["F2", "Kingsley Court is about two kilometres from the main campus, so most students there use the free university bus, which runs every ten minutes."],
+["F2", "Elm Lodge is our quiet hall. It’s reserved for students who want a calm environment, and there are no parties allowed. It’s popular with postgraduate and mature students as well as first-years."],
+["F2", "Finally, Hill Hall is the only hall that provides meals. Breakfast and dinner are served every day in its dining room, so it’s ideal if you don’t want to cook."],
+["F2", "If you have any problems in your hall, each building has resident advisers, who are older students trained to help. And of course my office is always open."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 11–14", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 11, "stem": "First-year students are guaranteed a room if they", "options": ["live more than 50 km away.", "apply by 30 June.", "pay a deposit."], "a": 1},
+{"n": 12, "stem": "In their first year, students can choose", "options": ["their flatmates.", "a particular room.", "neither their room nor their flatmates."], "a": 2},
+{"n": 13, "stem": "How is rent paid?", "options": ["monthly", "once a term", "once a year"], "a": 1},
+{"n": 14, "stem": "What is included in the rent?", "options": ["heating, electricity and internet", "meals in all halls", "a bus pass"], "a": 0}]},
+{"type": "match", "label": "Matching", "head": "Questions 15–19", "instr": "Which feature does each hall have? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 15–19.", "options": [["A", "provides meals"], ["B", "is the cheapest"], ["C", "is far from the campus"], ["D", "has private bathrooms in every room"], ["E", "does not allow parties"], ["F", "has a swimming pool"], ["G", "is only for postgraduates"]], "items": [
+{"n": 15, "stem": "Riverside Hall", "a": "D"},
+{"n": 16, "stem": "Oak House", "a": "B"},
+{"n": 17, "stem": "Kingsley Court", "a": "C"},
+{"n": 18, "stem": "Elm Lodge", "a": "E"},
+{"n": 19, "stem": "Hill Hall", "a": "A"}]},
+{"type": "gap", "label": "Sentence completion", "head": "Question 20", "instr": "Complete the sentence below. Write ONE WORD ONLY for the answer.",
+"html": "<p>20. Each hall has resident {{20}}, who are older students trained to help.</p>",
+"answers": {"20": ["advisers", "advisors"]}}
+]},
+{"title": "Part 3", "intro": "You will hear two students, Amira and Josh, discussing a traffic survey with their tutor, Professor Grant.", "names": {"F1": "Amira", "M1": "Josh", "M2": "Professor Grant"},
+"script": [
+["M2", "Right, Amira and Josh, how did the traffic survey go?"],
+["F1", "Quite well. We counted vehicles on Station Road for two hours every morning for a week, between seven thirty and nine thirty."],
+["M2", "Why that time?"],
+["M1", "We wanted to measure the morning rush hour, when the road is busiest. The council said that’s when most complaints come in."],
+["M2", "Good. And what did you find?"],
+["F1", "The busiest day was Monday, which surprised us. We expected Friday, because people go away for the weekend, but Friday was actually the quietest."],
+["M1", "The other surprising thing was the number of bicycles. They made up almost a fifth of all vehicles, much more than the council’s figures suggested."],
+["M2", "That’s significant. Why do you think the council’s figures were lower?"],
+["F1", "Their counts were done five years ago, before the new cycle lane was built. So cycling has probably increased since then."],
+["M2", "That makes sense. Were there any problems?"],
+["M1", "On Wednesday it rained heavily, and we think fewer people cycled that day. Also, Amira was ill on Thursday, so I had to count alone, and I may have missed some vehicles."],
+["M2", "You must mention both of those in the limitations section. Now, the report. What will you recommend?"],
+["F1", "We’ll recommend that the council should widen the cycle lane, because it’s too narrow for the number of cyclists now using it."],
+["M1", "And add a pedestrian crossing near the school. We saw several children crossing between cars."],
+["M2", "Both good points. For the report, start with a short summary of your main findings. Then describe your method. Present your counts in a bar chart rather than a table, because it makes the daily pattern easier to see. And make sure your recommendations are clearly linked to your evidence."],
+["F1", "When is the deadline?"],
+["M2", "The end of next month. But I’d like to see a draft two weeks before that."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–25", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "Why did the students count traffic in the early morning?", "options": ["It was the only time they were free.", "It is when the road is busiest.", "Their tutor told them to."], "a": 1},
+{"n": 22, "stem": "Which was the busiest day?", "options": ["Monday", "Wednesday", "Friday"], "a": 0},
+{"n": 23, "stem": "What surprised the students about bicycles?", "options": ["There were fewer than expected.", "They were a larger share of traffic than the council thought.", "Most cyclists used the road, not the cycle lane."], "a": 1},
+{"n": 24, "stem": "Why were the council’s figures probably lower?", "options": ["They were counted at a different time of day.", "They were collected before a cycle lane was built.", "They did not include bicycles."], "a": 1},
+{"n": 25, "stem": "What problem happened on Thursday?", "options": ["It rained heavily.", "Josh had to count on his own.", "The road was closed."], "a": 1}]},
+{"type": "gap", "label": "Note completion", "head": "Questions 26–30", "instr": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+"html": "<h4>Report plan</h4><ul><li>Recommendations: make the cycle lane {{26}}; add a pedestrian {{27}} near the school</li><li>Begin with a short {{28}} of the main findings</li><li>Show the counts in a bar {{29}}</li><li>Send a {{30}} two weeks before the deadline</li></ul>",
+"answers": {"26": ["wider"], "27": ["crossing"], "28": ["summary"], "29": ["chart"], "30": ["draft"]}}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about the acoustics of concert halls.", "names": {"M3": "Lecturer"},
+"script": [
+["M3", "Today we’re going to look at why some concert halls sound wonderful and others disappoint, and how the science of architectural acoustics developed."],
+["M3", "For most of history, halls were designed by trial and error. Builders copied halls that sounded good and avoided those that did not. The first person to put the subject on a scientific basis was an American physicist, Wallace Sabine, at the end of the nineteenth century. He was asked to improve a lecture room at Harvard University where speech was almost impossible to understand."],
+["M3", "Sabine realised that the key factor was reverberation, the way sound continues to bounce around a room after the source has stopped. He measured how long it took for sound to die away, using an organ pipe and a stopwatch, and found that it depended on the volume of the room and the amount of sound-absorbing material in it. He even carried cushions from a nearby theatre into the room to test how much they absorbed."],
+["M3", "Using his findings, Sabine advised on the design of Boston Symphony Hall, which opened in nineteen hundred. It was the first hall designed using scientific calculations, and it is still considered one of the finest in the world."],
+["M3", "For orchestral music, the ideal reverberation time is usually about two seconds. Too short, and the music sounds dry and lifeless; too long, and the notes run into each other."],
+["M3", "Many of the best halls built in the nineteenth century have a long, narrow, rectangular shape, often called a shoebox. The Musikverein in Vienna is the classic example. The narrow walls reflect sound to the sides of the audience, which gives listeners a sense of being surrounded by the music."],
+["M3", "In the twentieth century, architects tried new shapes. The Philharmonie in Berlin, which opened in nineteen sixty-three, introduced what is known as the vineyard style, with the orchestra in the centre and the audience seated on terraces around it, like the slopes of a vineyard. This brings listeners closer to the musicians."],
+["M3", "Materials matter too. Wood is widely used because it reflects sound warmly. Seats are carefully designed so that an empty seat absorbs about the same amount of sound as a seated person, which means rehearsals in an empty hall sound like performances. And some modern halls have adjustable curtains or panels, so that the acoustics can be changed for different kinds of music."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Concert hall acoustics</h4><p><b>Wallace Sabine</b></p><ul><li>an American {{31}}</li><li>studied {{32}}: how long sound continues in a room</li><li>measured with an organ pipe and a {{33}}</li><li>tested how much sound {{34}} absorbed</li><li>advised on a hall in {{35}}, opened in 1900</li></ul><p><b>Design</b></p><ul><li>ideal reverberation for orchestras: about {{36}} seconds</li><li>{{37}} halls: long and narrow, e.g. Vienna</li><li>{{38}} style: audience on terraces around the orchestra</li></ul><p><b>Materials</b></p><ul><li>{{39}} reflects sound warmly</li><li>an empty seat absorbs as much sound as a seated person</li><li>adjustable {{40}} or panels change the acoustics</li></ul>",
+"answers": {"31": ["physicist"], "32": ["reverberation"], "33": ["stopwatch"], "34": ["cushions"], "35": ["Boston"], "36": ["2", "two"], "37": ["shoebox"], "38": ["vineyard"], "39": ["wood"], "40": ["curtains"]}}
+]}
+]}
