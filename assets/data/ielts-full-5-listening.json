@@ -1,0 +1,104 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a man phoning a tourist information office to book a guided walking tour.", "names": {"F1": "Tourist office", "M1": "Man"},
+"script": [
+["F1", "Tourist information, good morning."],
+["M1", "Good morning. I’m interested in the guided walking tour of the old town. Could you tell me a bit about it?"],
+["F1", "Of course. Usually there are tours on Mondays and Wednesdays, but this week the Monday tour is cancelled because of roadworks, so the next one is on Wednesday."],
+["M1", "Wednesday suits us. What time does it start?"],
+["F1", "It starts at ten fifteen. Please don’t be late, because the guide leaves on time."],
+["M1", "And where do we meet? Here at the office?"],
+["F1", "No, everyone meets at the clock tower in the market square. You can’t miss it."],
+["M1", "How long is the walk?"],
+["F1", "About five kilometres. It takes around two and a half hours, with a short stop for coffee."],
+["M1", "And the price?"],
+["F1", "It’s twelve pounds for adults. Students pay eight, and children under twelve go free."],
+["M1", "Is there anything we should bring?"],
+["F1", "Comfortable shoes, obviously, and I’d recommend a waterproof jacket. The tour goes ahead whatever the weather, and we often get showers at this time of year."],
+["M1", "Where does the tour finish? We’d like to have lunch afterwards."],
+["F1", "It finishes at the castle, and there are several good cafés near the castle gate."],
+["M1", "Perfect. Can I book now?"],
+["F1", "Yes. What name is it?"],
+["M1", "Brennan. B, R, E, N, N, A, N."],
+["F1", "And how many tickets?"],
+["M1", "Two adults and my son. He’s fifteen, so I suppose he counts as an adult."],
+["F1", "He does, I’m afraid. So that’s three adult tickets."],
+["M1", "Three, yes. Thank you very much."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Old town walking tour</h4><p>Day: {{1}}</p><p>Start time: {{2}} a.m.</p><p>Meeting place: the clock {{3}} in the market square</p><p>Length: about {{4}} kilometres</p><p>Price: adults £{{5}}, students £{{6}}</p><p>Bring: comfortable shoes and a {{7}} jacket</p><p>The tour finishes at the {{8}}</p><p>Booking name: {{9}}</p><p>Number of tickets: {{10}}</p>",
+"answers": {"1": ["Wednesday"], "2": ["10.15", "10:15"], "3": ["tower"], "4": ["5", "five"], "5": ["12", "twelve"], "6": ["8", "eight"], "7": ["waterproof"], "8": ["castle"], "9": ["Brennan"], "10": ["3", "three"]}}
+]},
+{"title": "Part 2", "intro": "You will hear the organiser of a food festival talking on local radio.", "names": {"F2": "Organiser"},
+"script": [
+["F2", "Hello, and thanks for inviting me. The Riverside Food Festival is back for its fifth year, on the second weekend of September. Last year we had around twelve thousand visitors, and this year we’re expecting even more, because we’ve moved to a bigger site in Victoria Park."],
+["F2", "The festival has always focused on local producers. To have a stall, a business has to be based within fifty kilometres of the city. That rule hasn’t changed, but this year, for the first time, we’re also inviting street food from around the world, cooked by people from the city’s different communities."],
+["F2", "Entry is free on Saturday, but there’s a charge of three pounds on Sunday, when we have the cookery demonstrations. That money goes to the city food bank."],
+["F2", "We’re also trying hard to reduce waste. All stalls must use plates and cutlery that can be composted, and we’re asking visitors to bring their own cups. If you forget, you can buy a reusable cup at the entrance."],
+["F2", "There are a few new things this year. We’ll have a children’s cookery tent, where kids can make their own pizza, and a quiet area with seating for people who find the crowds too much. Sadly, we won’t have live music this year, because of the cost, but there will be a programme of talks about food and farming."],
+["F2", "Now, some practical information. The festival opens at ten in the morning both days. On Saturday it closes at nine in the evening, and on Sunday at six. Parking near the park is very limited, so we strongly recommend coming by public transport. Extra buses will run from the railway station every fifteen minutes."],
+["F2", "Dogs are welcome, but they must be kept on a lead. And if you’d like to help, we still need volunteers, especially for the recycling points. Volunteers get a free meal and a festival T-shirt."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 11–14", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 11, "stem": "Why does the organiser expect more visitors this year?", "options": ["The festival is longer.", "The festival has a larger site.", "Entry is now free."], "a": 1},
+{"n": 12, "stem": "What is new about the stallholders this year?", "options": ["They can come from further away.", "Some will serve food from other countries.", "They must pay a higher fee."], "a": 1},
+{"n": 13, "stem": "The Sunday entry charge will be used to", "options": ["pay for the cookery demonstrations.", "support a food bank.", "cover the cost of the park."], "a": 1},
+{"n": 14, "stem": "Visitors who forget their own cup can", "options": ["buy one at the entrance.", "borrow one from a stall.", "use a paper cup."], "a": 0}]},
+{"type": "pick2", "label": "Multiple choice (two answers)", "head": "Questions 15–16", "instr": "Choose TWO letters, A–E.", "n": [15, 16], "stem": "Which TWO new features will the festival have this year?", "options": ["live music", "a children’s cookery tent", "a wine tasting", "a quiet seating area", "a farmers’ market"], "a": [1, 3]},
+{"type": "gap", "label": "Note completion", "head": "Questions 17–20", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<ul><li>On Sunday the festival closes at {{17}} p.m.</li><li>Extra buses run from the railway station every {{18}} minutes.</li><li>Dogs must be kept on a {{19}}.</li><li>Volunteers are needed especially for the {{20}} points.</li></ul>",
+"answers": {"17": ["6", "six"], "18": ["15", "fifteen"], "19": ["lead"], "20": ["recycling"]}}
+]},
+{"title": "Part 3", "intro": "You will hear two business students, Hana and Ben, discussing their case study of a local cinema.", "names": {"F1": "Hana", "M1": "Ben"},
+"script": [
+["M1", "So, Hana, the case study on the Regent Cinema. Shall we go through what we learned from the visit?"],
+["F1", "Yes. The thing that struck me most was how much the audience has changed. The manager said that ten years ago most customers were young people, but now the biggest group is people over fifty."],
+["M1", "Right, because young people watch films on their phones. I was surprised that the cinema makes more money from food and drink than from tickets."],
+["F1", "Yes, she said tickets cover only about forty percent of their income. And what about their main problem? I thought it would be competition from the big multiplex."],
+["M1", "So did I, but she said the real problem is the building itself. It’s over a hundred years old, and the heating costs are enormous."],
+["F1", "OK. For our report, we need to evaluate the manager’s ideas for the future. The first one was showing live broadcasts of theatre and concerts."],
+["M1", "I think that’s a good idea. It would attract exactly the older audience they already have, and the equipment isn’t expensive."],
+["F1", "Agreed. What about a student membership scheme?"],
+["M1", "She said they’d already tried that a few years ago and very few students joined. So I don’t think we should recommend it again."],
+["F1", "Fair enough. The third idea was to build a rooftop bar."],
+["M1", "It would be lovely, but the building needs a new roof first. That would cost far more than the cinema can afford."],
+["F1", "Too expensive, then. What about renting the screens to companies for meetings in the mornings?"],
+["M1", "That’s clever, because the cinema is empty in the mornings anyway. I’d call that a good idea."],
+["F1", "And the last one, film clubs for schools?"],
+["M1", "Didn’t she say they ran something like that before the pandemic, but it stopped? So it’s been tried already."],
+["F1", "Yes, that’s right. OK, so how shall we divide the writing?"],
+["M1", "Could you write the section on the audience? You took better notes on that."],
+["F1", "Sure. And you do the finance section, since you’re better with numbers."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–25", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "What is the largest group of customers at the cinema now?", "options": ["young people", "families", "people over fifty"], "a": 2},
+{"n": 22, "stem": "What surprised Ben about the cinema’s income?", "options": ["Food and drink earn more than tickets.", "Ticket prices are very low.", "Most income comes from advertising."], "a": 0},
+{"n": 23, "stem": "What percentage of the cinema’s income comes from tickets?", "options": ["about 40%", "about 50%", "about 60%"], "a": 0},
+{"n": 24, "stem": "According to the manager, the cinema’s main problem is", "options": ["competition from a multiplex.", "the cost of heating an old building.", "a lack of parking."], "a": 1},
+{"n": 25, "stem": "Which section of the report will Hana write?", "options": ["finance", "the audience", "recommendations"], "a": 1}]},
+{"type": "match", "label": "Matching", "head": "Questions 26–30", "instr": "What do the students decide about each idea? Write the correct letter, A, B or C, next to Questions 26–30.", "options": [["A", "a good idea"], ["B", "too expensive"], ["C", "already tried"]], "items": [
+{"n": 26, "stem": "live broadcasts of theatre and concerts", "a": "A"},
+{"n": 27, "stem": "a student membership scheme", "a": "C"},
+{"n": 28, "stem": "a rooftop bar", "a": "B"},
+{"n": 29, "stem": "renting screens for business meetings", "a": "A"},
+{"n": 30, "stem": "film clubs for schools", "a": "C"}]}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about desert locusts.", "names": {"M2": "Lecturer"},
+"script": [
+["M2", "Today’s topic is the desert locust, which has been called the most dangerous migratory pest in the world."],
+["M2", "Most of the time, desert locusts behave like ordinary grasshoppers. They live alone, avoid one another and do little damage. Scientists call this the solitary phase. But when conditions are right, something remarkable happens."],
+["M2", "After heavy rains in the desert, plants grow quickly, and locusts breed in large numbers. When the plants begin to dry out, the locusts are forced together in the remaining green areas. Constant contact with other locusts, especially touching on the back legs, triggers a change. Their brains release more of a chemical called serotonin, and within hours their behaviour changes: instead of avoiding each other, they are attracted to each other."],
+["M2", "Over the next generations, their appearance changes too. Young locusts in this gregarious phase develop bright yellow and black colours, and adults become stronger fliers. They form bands on the ground and then swarms in the air."],
+["M2", "The scale of these swarms is hard to imagine. A single square kilometre of swarm can contain around forty million locusts. Swarms can travel around a hundred and fifty kilometres in a day, carried by the wind. Each locust eats roughly its own weight in fresh plants every day, so a swarm of one square kilometre eats as much food in a day as about thirty-five thousand people."],
+["M2", "Between twenty nineteen and twenty twenty-one, an upsurge in East Africa and South-West Asia caused serious damage to crops and pasture, and in some areas it was the worst for decades. It began after unusually heavy rain from cyclones, which created perfect breeding conditions."],
+["M2", "How are locusts controlled? The key is early warning. National teams survey breeding areas, and an international centre collects their reports and satellite data on rainfall and vegetation. If control starts before swarms form, much smaller areas need to be treated."],
+["M2", "The main method is still spraying with chemical pesticides, from vehicles or aircraft. However, there is growing interest in biological methods, particularly a natural fungus that kills locusts but is harmless to other insects, birds and people. It works more slowly than chemicals, but it is much safer for the environment."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>The desert locust</h4><p><b>Two phases</b></p><ul><li>solitary phase: locusts live alone</li><li>after heavy rain, many locusts are forced together when plants dry out</li><li>touching on the back {{31}} triggers the change</li><li>the brain releases more {{32}}</li><li>young locusts become yellow and {{33}}</li></ul><p><b>Swarms</b></p><ul><li>about {{34}} million locusts per square kilometre</li><li>can travel about 150 km a day, carried by the {{35}}</li><li>each locust eats about its own {{36}} in plants every day</li></ul><p><b>2019–2021 upsurge</b></p><ul><li>started after heavy rain from {{37}}</li></ul><p><b>Control</b></p><ul><li>early warning uses reports and {{38}} data</li><li>main method: spraying chemical {{39}}</li><li>alternative: a natural {{40}} that is harmless to other animals</li></ul>",
+"answers": {"31": ["legs"], "32": ["serotonin"], "33": ["black"], "34": ["40", "forty"], "35": ["wind"], "36": ["weight"], "37": ["cyclones"], "38": ["satellite"], "39": ["pesticides"], "40": ["fungus"]}}
+]}
+]}
