@@ -1,0 +1,104 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a man reporting a bag that he left on a train.", "names": {"F1": "Lost property officer", "M1": "Man"},
+"script": [
+["F1", "Lost property, how can I help?"],
+["M1", "Hello. I left a bag on a train yesterday, and I’m hoping someone has handed it in."],
+["F1", "I’ll take some details. What kind of bag is it? A suitcase?"],
+["M1", "No, it’s a backpack. Quite a large one."],
+["F1", "And what colour is it?"],
+["M1", "It’s green. Dark green, with a black zip."],
+["F1", "Was there anything valuable inside?"],
+["M1", "Yes, that’s why I’m so worried. My camera was in it, and some clothes. Luckily my laptop was in my other bag."],
+["F1", "I see. Which day was it again? Yesterday, you said?"],
+["M1", "Sorry, I mean the day before yesterday. Friday."],
+["F1", "Friday. And what time was the train?"],
+["M1", "It left at seventeen forty-five. I was going home from work."],
+["F1", "Where did you get on?"],
+["M1", "At Durham, and I got off here in York."],
+["F1", "Do you remember which coach you were in?"],
+["M1", "Coach F, I think. Near the back of the train. The bag was on the rack above my seat."],
+["F1", "OK. Can I have your name?"],
+["M1", "Nikos Petrakis. Petrakis is P, E, T, R, A, K, I, S."],
+["F1", "And how would you like us to contact you if we find it? By phone?"],
+["M1", "Email is better. I can’t always answer my phone at work."],
+["F1", "Fine. Items found on that route are usually sent to the main office at Newcastle station, so if it turns up you’ll probably need to collect it from there."],
+["M1", "Newcastle. That’s a bit of a journey, but I don’t mind if it means I get my camera back."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Lost property report</h4><p>Type of bag: {{1}}</p><p>Colour: dark {{2}}</p><p>Valuable item inside: a {{3}}</p><p>Day of journey: {{4}}</p><p>Train left at: {{5}}</p><p>Got on at: {{6}}</p><p>Coach: {{7}}</p><p>Name: Nikos {{8}}</p><p>Contact by: {{9}}</p><p>If found, collect from the office at {{10}} station</p>",
+"answers": {"1": ["backpack"], "2": ["green"], "3": ["camera"], "4": ["Friday"], "5": ["17.45", "17:45", "5.45", "5:45"], "6": ["Durham"], "7": ["F"], "8": ["Petrakis"], "9": ["email", "e-mail"], "10": ["Newcastle"]}}
+]},
+{"title": "Part 2", "intro": "You will hear the manager of a new sports centre talking to local residents.", "names": {"M2": "Manager"},
+"script": [
+["M2", "Good evening, everyone. I’m delighted to tell you about the new Parkside Sports Centre, which opens on the first of March."],
+["M2", "Let me start with opening hours. On weekdays we’ll be open from half past six in the morning until ten at night. At weekends we open at eight and close at eight."],
+["M2", "Membership costs thirty-five pounds a month, which includes the gym, the pool and all classes. If you only want to swim, there’s a swim-only membership at twenty pounds a month. And if you join before we open, you’ll get your first month free."],
+["M2", "The pool is twenty-five metres long, with six lanes, and there’s also a smaller teaching pool for children. The water in the small pool is kept warmer, which makes it ideal for babies and beginners."],
+["M2", "Our sports hall can be used for badminton, basketball and five-a-side football. It can be booked by the hour, and members can book up to a week in advance."],
+["M2", "We’ve listened to what local people asked for. The most common request in our survey was for more classes for older adults, so we’ll be running gentle exercise and balance classes every weekday morning."],
+["M2", "I know parking is a concern. The car park has only sixty spaces, so we’re encouraging people to walk or cycle. There’s covered bike parking for a hundred bikes right next to the entrance."],
+["M2", "The café will serve healthy meals and snacks, and it will be open to everyone, not only members. Finally, we’re recruiting. We need lifeguards and fitness instructors, and full training will be provided for lifeguards."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 11–15", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Parkside Sports Centre</h4><ul><li>opens on 1st {{11}}</li><li>weekdays: open until {{12}} p.m.</li><li>full membership: £{{13}} a month</li><li>join before opening: first {{14}} free</li><li>main pool: 25 metres, with {{15}} lanes</li></ul>",
+"answers": {"11": ["March"], "12": ["10", "ten"], "13": ["35", "thirty-five"], "14": ["month"], "15": ["6", "six"]}},
+{"type": "mc", "label": "Multiple choice", "head": "Questions 16–20", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 16, "stem": "What is special about the small pool?", "options": ["It is deeper than usual.", "The water is warmer.", "It is only for adults."], "a": 1},
+{"n": 17, "stem": "How far in advance can members book the sports hall?", "options": ["one day", "three days", "one week"], "a": 2},
+{"n": 18, "stem": "What did most people ask for in the survey?", "options": ["more classes for older adults", "a larger car park", "longer opening hours"], "a": 0},
+{"n": 19, "stem": "What does the manager say about parking?", "options": ["It is free for members.", "There are spaces for sixty cars.", "Bike parking is not yet available."], "a": 1},
+{"n": 20, "stem": "Training will be provided for new", "options": ["café staff.", "fitness instructors.", "lifeguards."], "a": 2}]}
+]},
+{"title": "Part 3", "intro": "You will hear two students, Grace and Leo, discussing books for an assignment on the history of advertising.", "names": {"F1": "Grace", "M1": "Leo"},
+"script": [
+["F1", "So, Leo, have you looked at the reading list for the advertising assignment?"],
+["M1", "Some of it. The assignment asks us to explain how advertising changed in the twentieth century, right?"],
+["F1", "Yes, and the tutor said we should focus on one industry. I suggested food, because there are so many famous campaigns."],
+["M1", "I’d prefer cars, actually, but food is fine. There’s more material."],
+["F1", "Great. Now, the word limit is three thousand words, and it’s due on the fifteenth of May."],
+["M1", "Do we write it together, or separately?"],
+["F1", "Separately, but we can share our research. Let’s go through the books. What did you think of Selling Dreams?"],
+["M1", "It’s a good overview, very easy to read, but it was written in the nineteen-seventies, so it stops before the internet. It’s useful for the early period but out of date for the end of the century."],
+["F1", "And The Hidden Persuaders? It’s a classic, isn’t it?"],
+["M1", "It is, but it’s really a criticism of advertising rather than a history. Interesting, but I’m not sure how much we can use it."],
+["F1", "What about Brand Nation?"],
+["M1", "That one’s excellent. It covers the whole century, it has loads of examples from the food industry, and it’s recent. I’d say it’s the most useful book on the list."],
+["F1", "Good. I looked at The Psychology of Persuasion. It’s full of experiments and statistics. I found it very hard to follow."],
+["M1", "So too difficult for us, really?"],
+["F1", "I think so. And the last one, Posters and Printers, is mostly pictures of old adverts, with very little text."],
+["M1", "We could use some of the images in our assignments to illustrate points, though."],
+["F1", "Yes, it’s good for illustrations. OK, so I’ll start with Brand Nation and you take Selling Dreams, then we swap."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–24", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "Which industry will the students focus on?", "options": ["cars", "food", "fashion"], "a": 1},
+{"n": 22, "stem": "What is the word limit for the assignment?", "options": ["2,000 words", "2,500 words", "3,000 words"], "a": 2},
+{"n": 23, "stem": "When is the assignment due?", "options": ["5 May", "15 May", "25 May"], "a": 1},
+{"n": 24, "stem": "How will the students work on the assignment?", "options": ["They will write it together.", "They will write separately but share research.", "They will each write half."], "a": 1}]},
+{"type": "match", "label": "Matching", "head": "Questions 25–29", "instr": "What do the students say about each book? Choose FIVE answers from the box and write the correct letter, A–F, next to Questions 25–29.", "options": [["A", "the most useful book"], ["B", "good for illustrations"], ["C", "too difficult"], ["D", "not really a history"], ["E", "out of date for the later period"], ["F", "too short"]], "items": [
+{"n": 25, "stem": "Selling Dreams", "a": "E"},
+{"n": 26, "stem": "The Hidden Persuaders", "a": "D"},
+{"n": 27, "stem": "Brand Nation", "a": "A"},
+{"n": 28, "stem": "The Psychology of Persuasion", "a": "C"},
+{"n": 29, "stem": "Posters and Printers", "a": "B"}]},
+{"type": "mc", "label": "Multiple choice", "head": "Question 30", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 30, "stem": "Which book will Grace read first?", "options": ["Brand Nation", "Selling Dreams", "Posters and Printers"], "a": 0}]}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about how emperor penguins survive the Antarctic winter.", "names": {"F3": "Lecturer"},
+"script": [
+["F3", "Emperor penguins are the largest of all penguins, standing over a metre tall. They are also the only animals that breed on the open ice of Antarctica during the winter, when temperatures can fall below minus forty degrees and winds can reach more than one hundred kilometres an hour."],
+["F3", "The breeding cycle begins in autumn, when the penguins walk long distances inland from the sea to their breeding colonies on the sea ice. Each female lays a single egg and then passes it carefully to her partner. This moment is risky: if the egg touches the ice for more than a few seconds, it will freeze."],
+["F3", "The females then return to the sea to feed, leaving the males to look after the eggs. Each male balances the egg on his feet and covers it with a fold of warm skin called a brood pouch. He will stand like this for around two months, through the darkest and coldest part of the winter, without eating anything at all. By the time the female returns, he may have lost up to forty percent of his body weight."],
+["F3", "How do the males survive? The key is huddling. Thousands of birds crowd together in a tightly packed group, which greatly reduces the amount of body surface exposed to the wind. Inside a huddle, temperatures can rise above thirty-seven degrees, which is actually warmer than the birds need, so they may even have to move apart to cool down."],
+["F3", "A huddle is not a fixed structure. The birds on the outside are exposed to the wind, while those in the centre are warm. Researchers using cameras have found that the whole group moves in small, coordinated steps every thirty to sixty seconds. These movements gradually shift birds from the edge towards the middle and back again, so that every bird gets a turn in the warm centre."],
+["F3", "When the chick hatches, the male feeds it with a kind of milky substance produced in his throat, until the female arrives with food. The parents then take turns travelling to the sea to feed."],
+["F3", "Emperor penguins face a serious threat from climate change. They depend on stable sea ice, which must last long enough for the chicks to grow waterproof feathers. In recent years, ice in some areas has broken up early, and entire colonies have failed to raise any chicks."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Emperor penguins</h4><p><b>Conditions</b></p><ul><li>breed on sea ice in winter; winds over {{31}} km per hour</li></ul><p><b>Breeding</b></p><ul><li>each female lays one egg; it will {{32}} if it touches the ice</li><li>the male keeps the egg on his {{33}}, covered by a brood pouch</li><li>males do not eat for about two {{34}}</li><li>they can lose up to {{35}}% of their weight</li></ul><p><b>Huddling</b></p><ul><li>reduces the body surface exposed to the {{36}}</li><li>inside, temperatures can be above {{37}} degrees</li><li>the group moves every 30 to 60 {{38}}</li><li>every bird gets a turn in the {{39}}</li></ul><p><b>Threat</b></p><ul><li>sea ice must last until chicks grow waterproof {{40}}</li></ul>",
+"answers": {"31": ["100", "one hundred"], "32": ["freeze"], "33": ["feet"], "34": ["months"], "35": ["40", "forty"], "36": ["wind"], "37": ["37", "thirty-seven"], "38": ["seconds"], "39": ["centre", "center", "middle"], "40": ["feathers"]}}
+]}
+]}
