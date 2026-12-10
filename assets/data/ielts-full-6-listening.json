@@ -1,0 +1,102 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a woman phoning a language school to enrol on an evening course.", "names": {"M1": "School secretary", "F1": "Woman"},
+"script": [
+["M1", "Good afternoon, Bridgeford Language School."],
+["F1", "Hello. I’d like to join one of your evening Spanish courses."],
+["M1", "Lovely. Have you studied Spanish before?"],
+["F1", "Yes, for about two years at school, and I’ve been using an app since then. I can have a basic conversation."],
+["M1", "Then I think the intermediate course would suit you. The beginners’ course would be too easy."],
+["F1", "Intermediate, then. When does it meet?"],
+["M1", "The intermediate group meets on Tuesdays. There’s also a Thursday group, but that one is full."],
+["F1", "Tuesday is fine. When does it start?"],
+["M1", "The new term starts on the ninth of January. Classes run from half past six until eight."],
+["F1", "Six thirty, OK. And which room is it in?"],
+["M1", "Room fourteen, on the first floor. Room twelve is next door, so don’t go in there by mistake; that’s the French group."],
+["F1", "And how much does the course cost?"],
+["M1", "It’s a hundred and eighty pounds for the ten weeks. That doesn’t include the textbook, which you can buy at reception on the first evening for twenty pounds."],
+["F1", "Fine. Can I give you my details?"],
+["M1", "Please. Your surname?"],
+["F1", "Lindqvist. L, I, N, D, Q, V, I, S, T."],
+["M1", "L, I, N, D, Q, V, I, S, T. Thank you. And may I ask how you heard about us?"],
+["F1", "A friend recommended you. She did your Italian course last year."],
+["M1", "That’s nice to hear. And finally, what’s your main reason for learning Spanish? We ask so the teacher can plan the lessons."],
+["F1", "Mainly work. My company has just opened an office in Madrid, and I’ll be going there quite often."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Bridgeford Language School: enrolment</h4><p>Course: Spanish, {{1}} level</p><p>Day: {{2}}</p><p>Start date: {{3}} January</p><p>Time: {{4}} to 8 p.m.</p><p>Room: {{5}}</p><p>Fee: £{{6}} for ten weeks</p><p>Not included: the {{7}}</p><p>Surname: {{8}}</p><p>Heard about the school from a {{9}}</p><p>Main reason for learning: {{10}}</p>",
+"answers": {"1": ["intermediate"], "2": ["Tuesday", "Tuesdays"], "3": ["9", "9th", "ninth"], "4": ["6.30", "6:30", "six thirty"], "5": ["14", "fourteen"], "6": ["180"], "7": ["textbook"], "8": ["Lindqvist"], "9": ["friend"], "10": ["work"]}}
+]},
+{"title": "Part 2", "intro": "You will hear a guide at a botanical garden talking to a group of visitors.", "names": {"F2": "Guide"},
+"script": [
+["F2", "Welcome to the Westmoor Botanical Garden. I’m going to explain what you can see in each part of the garden before you explore on your own."],
+["F2", "Right in front of us is the Palm House, our great Victorian glasshouse. Inside it’s hot and humid, like a rainforest, and it holds plants from the tropics, including the banana and coffee plants that children always find exciting."],
+["F2", "To the left is the Rock Garden. It was built over a hundred years ago from stone brought from the mountains, and it’s home to small alpine plants. The best time to see it is late spring, when most of them are in flower."],
+["F2", "Beyond the Rock Garden you’ll find the Herb Garden. Here you’re allowed to touch and smell the plants, which isn’t permitted anywhere else, so it’s very popular with visitors who have difficulty seeing."],
+["F2", "The Lake is in the centre of the garden. It used to be a muddy pond, but it was cleaned and enlarged ten years ago, and now it attracts herons and kingfishers. There’s a bird-watching hut on the far side."],
+["F2", "Finally, at the top of the garden, there’s the Woodland Walk, which has trees from all over the world. In the autumn, when the leaves change colour, it’s the most photographed part of the garden."],
+["F2", "A few other points. The garden is a research centre as well as a visitor attraction. Our scientists keep a seed bank of rare and endangered plants, so please don’t pick anything."],
+["F2", "Our new visitor centre opened this year. It was paid for mainly by a local businesswoman who left money to the garden in her will, with a smaller contribution from the city council."],
+["F2", "If you’d like to join a guided tour, they leave from the visitor centre at eleven and at two. There’s no extra charge, but numbers are limited to fifteen people."],
+["F2", "And the café has just changed its menu. All the vegetables now come from our own kitchen garden, which you can visit behind the café."]
+],
+"groups": [
+{"type": "match", "label": "Matching", "head": "Questions 11–15", "instr": "What does the guide say about each part of the garden? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 11–15.", "options": [["A", "Visitors can touch the plants here."], ["B", "It is best seen in the autumn."], ["C", "It contains plants from hot, wet regions."], ["D", "It has recently been made bigger."], ["E", "It is best seen in late spring."], ["F", "It is closed in winter."], ["G", "It is the oldest part of the garden."]], "items": [
+{"n": 11, "stem": "the Palm House", "a": "C"},
+{"n": 12, "stem": "the Rock Garden", "a": "E"},
+{"n": 13, "stem": "the Herb Garden", "a": "A"},
+{"n": 14, "stem": "the Lake", "a": "D"},
+{"n": 15, "stem": "the Woodland Walk", "a": "B"}]},
+{"type": "mc", "label": "Multiple choice", "head": "Questions 16–20", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 16, "stem": "Visitors are asked not to pick plants because", "options": ["they may be poisonous.", "the garden keeps seeds of rare plants.", "it damages the paths."], "a": 1},
+{"n": 17, "stem": "The new visitor centre was paid for mainly by", "options": ["the city council.", "ticket sales.", "money left by a local woman."], "a": 2},
+{"n": 18, "stem": "Guided tours leave at", "options": ["11 and 2.", "10 and 3.", "11 and 3."], "a": 0},
+{"n": 19, "stem": "What is the maximum number of people on a guided tour?", "options": ["ten", "fifteen", "twenty"], "a": 1},
+{"n": 20, "stem": "What is new about the café?", "options": ["It has moved to the visitor centre.", "It uses vegetables grown in the garden.", "It is now open in the evenings."], "a": 1}]}
+]},
+{"title": "Part 3", "intro": "You will hear two psychology students, Elena and Marcus, discussing an experiment with their tutor, Dr Hayes.", "names": {"F1": "Elena", "M1": "Marcus", "F2": "Dr Hayes"},
+"script": [
+["F2", "So, Elena and Marcus, tell me about your experiment on colour and memory."],
+["F1", "We wanted to see whether people remember words better when they’re printed in colour or in black. We showed forty participants a list of thirty words, then asked them to write down as many as they could remember."],
+["F2", "And who were the participants?"],
+["M1", "First-year students, mostly. We tried to recruit older people from the community too, but very few came, so we had to rely on students."],
+["F2", "That limits how far you can generalise, but it’s a common problem. What did you find?"],
+["F1", "People remembered slightly more of the coloured words, but the difference was very small, and our statistics test showed it wasn’t significant."],
+["F2", "That’s still a useful result. Did anything surprise you?"],
+["M1", "Yes. We expected red words to be remembered best, because red is supposed to attract attention. But in fact blue words did slightly better."],
+["F2", "Interesting. Were there any problems with the procedure?"],
+["F1", "One thing. The room we used was next to a corridor, and in some sessions there was a lot of noise outside. That might have affected concentration."],
+["F2", "You should mention that in your report as a limitation. What would you change if you did it again?"],
+["M1", "We’d use a quieter room, definitely. And I think we’d use a longer list of words, because some people remembered almost all thirty, so the test was too easy for them."],
+["F1", "I’d also like to test people again a week later, to see whether colour helps long-term memory."],
+["F2", "Good ideas. Now, for the report itself. In the introduction, explain the theory briefly, then state your hypothesis clearly. In the method section, include enough detail for someone else to repeat the experiment. For example, say exactly how long each word appeared on the screen."],
+["M1", "Two seconds each."],
+["F2", "Then say so. In the results section, present the numbers in a table rather than describing them all in sentences. And in the discussion, compare your results with the published research. Don’t be afraid to say your results didn’t support your hypothesis. That’s perfectly acceptable in science."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–24", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "Why were most participants students?", "options": ["The tutor told them to use students.", "Few older people agreed to take part.", "Students remember words more easily."], "a": 1},
+{"n": 22, "stem": "What did the experiment show?", "options": ["Coloured words were remembered much better.", "Black words were remembered better.", "There was no significant difference."], "a": 2},
+{"n": 23, "stem": "Which colour of words was remembered best?", "options": ["red", "blue", "green"], "a": 1},
+{"n": 24, "stem": "What problem did they have during the experiment?", "options": ["noise from a corridor", "a broken screen", "participants arriving late"], "a": 0}]},
+{"type": "pick2", "label": "Multiple choice (two answers)", "head": "Questions 25–26", "instr": "Choose TWO letters, A–E.", "n": [25, 26], "stem": "Which TWO changes does Marcus suggest for a repeat of the experiment?", "options": ["using a quieter room", "testing more participants", "using a longer list of words", "testing people a week later", "using more colours"], "a": [0, 2]},
+{"type": "gap", "label": "Note completion", "head": "Questions 27–30", "instr": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+"html": "<h4>Advice for the report</h4><ul><li>Introduction: explain the theory and state the {{27}} clearly</li><li>Method: give enough detail for the experiment to be repeated, e.g. how long each word was on the {{28}}</li><li>Results: show the numbers in a {{29}}</li><li>Discussion: compare the results with published {{30}}</li></ul>",
+"answers": {"27": ["hypothesis"], "28": ["screen"], "29": ["table"], "30": ["research"]}}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about the Antikythera mechanism, an ancient Greek device.", "names": {"M2": "Lecturer"},
+"script": [
+["M2", "In nineteen hundred, a group of sponge divers sheltering from a storm near the small Greek island of Antikythera discovered the wreck of an ancient ship on the sea floor. Over the following months, they brought up bronze and marble statues, pottery and coins. Among the finds was a lump of corroded bronze and wood about the size of a shoebox, which at first attracted little attention."],
+["M2", "Some time later, the lump broke apart, and an archaeologist noticed that it contained a gear wheel. This was astonishing, because nothing like it was known from the ancient world. The device is now known as the Antikythera mechanism, and it is usually dated to the second or first century before the common era, more than two thousand years ago."],
+["M2", "Understanding it has taken more than a century. In the nineteen-fifties, the British historian of science Derek de Solla Price began studying the fragments using X-rays, and he concluded that the mechanism was a kind of calculator for astronomy."],
+["M2", "The breakthrough came in two thousand and five, when a research team used powerful X-ray scanning to see inside the fragments in three dimensions. They found around thirty surviving gears, and they could also read thousands of tiny letters inscribed on the device. These inscriptions turned out to be a kind of user’s manual, explaining what each part of the mechanism showed."],
+["M2", "So what did it do? By turning a handle on the side, the user could move the date forward or backward. Pointers on the front showed the positions of the sun and moon in the sky and the phase of the moon. On the back, spiral dials could be used to predict eclipses of the sun and moon many years in advance. One small dial even showed the cycle of the major athletic games, including the Olympic Games, which took place every four years."],
+["M2", "Many researchers describe the mechanism as the world’s oldest known analogue computer. Its gears are cut with such precision that nothing of similar complexity is known for more than a thousand years afterwards."],
+["M2", "Many questions remain. Nobody knows who made it, although some historians have linked it with famous ancient astronomers. And because only about a third of the device survives, we still cannot be sure exactly how some parts worked, so researchers continue to build reconstructions to test their ideas."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>The Antikythera mechanism</h4><p><b>Discovery</b></p><ul><li>1900: found by {{31}} divers in a shipwreck</li><li>made of corroded {{32}} and wood, about the size of a shoebox</li><li>a {{33}} wheel was noticed after it broke apart</li></ul><p><b>Research</b></p><ul><li>1950s: Price studied it using {{34}}</li><li>2005: scanning revealed about {{35}} gears</li><li>the {{36}} explained what each part showed</li></ul><p><b>What it did</b></p><ul><li>the user turned a {{37}} to change the date</li><li>front: positions of the sun and moon, and the moon’s {{38}}</li><li>back: predicted {{39}} many years ahead</li><li>a small dial showed the cycle of the Olympic {{40}}</li></ul>",
+"answers": {"31": ["sponge"], "32": ["bronze"], "33": ["gear"], "34": ["X-rays", "x-rays", "X-ray"], "35": ["30", "thirty"], "36": ["inscriptions"], "37": ["handle"], "38": ["phase"], "39": ["eclipses"], "40": ["Games"]}}
+]}
+]}
