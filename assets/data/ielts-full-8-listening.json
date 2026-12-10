@@ -72,7 +72,7 @@
 ["M2", "That makes sense. Were there any problems?"],
 ["M1", "On Wednesday it rained heavily, and we think fewer people cycled that day. Also, Amira was ill on Thursday, so I had to count alone, and I may have missed some vehicles."],
 ["M2", "You must mention both of those in the limitations section. Now, the report. What will you recommend?"],
-["F1", "We’ll recommend that the council should widen the cycle lane, because it’s too narrow for the number of cyclists now using it."],
+["F1", "We’ll recommend that the council should make the cycle lane wider, because it’s too narrow for the number of cyclists now using it."],
 ["M1", "And add a pedestrian crossing near the school. We saw several children crossing between cars."],
 ["M2", "Both good points. For the report, start with a short summary of your main findings. Then describe your method. Present your counts in a bar chart rather than a table, because it makes the daily pattern easier to see. And make sure your recommendations are clearly linked to your evidence."],
 ["F1", "When is the deadline?"],
