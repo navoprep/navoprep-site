@@ -1,0 +1,108 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a man phoning an arts centre to book a place on a photography workshop.", "names": {"F1": "Receptionist", "M1": "Man"},
+"script": [
+["F1", "Harbourside Arts Centre, good afternoon."],
+["M1", "Hi. I saw that you’re running a workshop on street photography, and I’d like to book a place."],
+["F1", "Yes, the Introduction to Street Photography. We have two dates. The one on Saturday the fifteenth of March is full, but there are places on Saturday the twenty-second."],
+["M1", "The twenty-second is fine. What time does it start?"],
+["F1", "We ask people to arrive by nine fifteen, and the workshop itself starts at nine thirty. It finishes at about four."],
+["M1", "And where do we meet? At the main entrance?"],
+["F1", "No, the group meets at the river entrance, on the other side of the building, because you’ll be walking along the harbour first."],
+["M1", "OK. How much is it?"],
+["F1", "It’s eighty-five pounds, and that includes lunch in our café."],
+["M1", "That sounds reasonable. Do I need to bring anything?"],
+["F1", "Just a camera and a notebook. The tutor likes people to write down their camera settings for each photo, so they can learn from them afterwards."],
+["M1", "How many people will there be?"],
+["F1", "We keep the group small. The maximum is twelve, so everyone gets some individual help."],
+["M1", "Great. Can I give you my details?"],
+["F1", "Please. Your name?"],
+["M1", "Daniel Fenwick. That’s F, E, N, W, I, C, K."],
+["F1", "Thank you. And how would you describe your level? We have beginner, intermediate and advanced on the form."],
+["M1", "Oh, definitely beginner. I’ve only had a camera for a few weeks. Actually, can I ask, is it all right if I just use my phone? My camera is quite heavy."],
+["F1", "Yes, that’s fine. Lots of people use their phone now. I’ll note that down. And finally, how did you hear about the workshop? Was it our website?"],
+["M1", "No, I saw a poster in the library."],
+["F1", "Lovely. That’s all booked, then. We’ll see you on the twenty-second."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Booking form: Introduction to Street Photography</h4><p>Date: Saturday {{1}} March</p><p>Workshop starts at: {{2}} a.m.</p><p>Meeting point: the {{3}} entrance</p><p>Cost: £{{4}}, including lunch</p><p>Bring: a camera and a {{5}}</p><p>Maximum group size: {{6}}</p><p>Name: Daniel {{7}}</p><p>Level: {{8}}</p><p>Will take photos with his {{9}}</p><p>Heard about the workshop from a {{10}}</p>",
+"answers": {"1": ["22", "22nd", "twenty-second"], "2": ["9.30", "9:30", "nine thirty"], "3": ["river"], "4": ["85"], "5": ["notebook"], "6": ["12", "twelve"], "7": ["Fenwick"], "8": ["beginner"], "9": ["phone", "mobile", "smartphone"], "10": ["poster"]}}
+]},
+{"title": "Part 2", "intro": "You will hear the manager of a town library talking on local radio about the library after its renovation.", "names": {"F2": "Library manager"},
+"script": [
+["F2", "Thank you for having me. Yes, the Central Library has finally reopened. When we closed, we expected the work to take about a year, but in the end it took eighteen months, so we’re very glad to be open again."],
+["F2", "The building looks quite different inside, so let me explain where things are. On the ground floor you’ll find the main desk and the café, which used to be on the top floor. We moved it down because people told us they wanted somewhere to meet as soon as they came in."],
+["F2", "The children’s section, which was on the ground floor before, is now on the first floor, together with the music and film collection. The second floor has the new computer room, with forty computers, and three meeting rooms that anyone can book."],
+["F2", "The top floor, that’s the third floor, is now the quiet study area. We’ve also put the local history collection up there, because the people who use it often spend whole days reading old newspapers and maps, and they told us they needed peace and quiet."],
+["F2", "A few other changes. Membership has always been free, and it still is. What’s new is that you can now join online before your first visit, so your card is ready when you arrive. Members used to be able to borrow eight books at a time. We’ve increased that to twelve."],
+["F2", "Opening hours have changed too. Our late opening on Thursdays stays the same, until eight o’clock. But for the first time, we’re now open on Sunday afternoons, from twelve until four."],
+["F2", "Finally, we’re looking for volunteers. We already have people who read to children on Saturday mornings, and our events are organised by staff. Our biggest need at the moment is for people who can help older residents learn to use the computers, for example to make video calls or do their banking online. If you can spare an hour or two a week, please come and talk to us."]
+],
+"groups": [
+{"type": "match", "label": "Matching", "head": "Questions 11–15", "instr": "On which floor of the library is each of the following? Write the correct letter, A–D, next to Questions 11–15. You may use any letter more than once.", "options": [["A", "ground floor"], ["B", "first floor"], ["C", "second floor"], ["D", "third floor"]], "items": [
+{"n": 11, "stem": "the children’s section", "a": "B"},
+{"n": 12, "stem": "the quiet study area", "a": "D"},
+{"n": 13, "stem": "the café", "a": "A"},
+{"n": 14, "stem": "the computer room", "a": "C"},
+{"n": 15, "stem": "the local history collection", "a": "D"}]},
+{"type": "mc", "label": "Multiple choice", "head": "Questions 16–20", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 16, "stem": "How long did the renovation take?", "options": ["six months", "one year", "eighteen months"], "a": 2},
+{"n": 17, "stem": "What is new about library membership?", "options": ["People can join online.", "It is now free.", "Children no longer need a parent to sign."], "a": 0},
+{"n": 18, "stem": "How many books can members now borrow at one time?", "options": ["eight", "twelve", "twenty"], "a": 1},
+{"n": 19, "stem": "What change has been made to the opening hours?", "options": ["The library stays open later on Thursdays.", "The library closes earlier on Saturdays.", "The library now opens on Sundays."], "a": 2},
+{"n": 20, "stem": "The library most needs volunteers to", "options": ["read to children.", "help older people use computers.", "organise events."], "a": 1}]}
+]},
+{"title": "Part 3", "intro": "You will hear two students, Priya and Jack, discussing their research project on noise in open-plan offices.", "names": {"F1": "Priya", "M1": "Jack"},
+"script": [
+["M1", "So, Priya, we need to write up the noise project this week. Can you remind me why we chose it? The tutor offered us that list of topics, but I don’t think this was on it."],
+["F1", "No, it wasn’t. It was because of my summer job. I worked in an open-plan office for three months, and the noise drove me mad, so I wanted to find out if other people felt the same."],
+["M1", "Right. And the survey went quite well, I think. The questions were clear, and people said it only took five minutes."],
+["F1", "The problem was the number of replies. We sent it to two hundred people and only twenty-three answered. That’s going to be a weakness in the write-up."],
+["M1", "True. What did you think was the most surprising result?"],
+["F1", "I expected people to complain most about phones ringing or the printers. But the thing that bothered them most was other people’s conversations, especially when they could understand every word."],
+["M1", "Yes, that surprised me too. So what do we do next? I thought we could repeat the survey to get more replies."],
+["F1", "We don’t really have time. I think we should interview the office manager at the company where I worked. She said she’d be happy to talk to us, and it would give us the employer’s point of view."],
+["M1", "Good idea. Now, our recommendation about noise-cancelling headphones. I’m not sure it’s practical. People need to hear their colleagues and the phone. You can’t wear headphones all day in that kind of job."],
+["F1", "Hmm, maybe we should suggest them only for quiet periods, then. Let’s go through the sources for the literature review. The government report on working conditions?"],
+["M1", "Very useful, and it was published last year, so it’s up to date. We should use it a lot."],
+["F1", "And the book on office architecture?"],
+["M1", "It has some great ideas about room design, but it’s from the nineteen-eighties. Offices were completely different then, so it’s interesting, but out of date."],
+["F1", "The newspaper article?"],
+["M1", "I wouldn’t rely on it. It was written by the boss of a company that sells office partitions, so of course it says partitions solve everything. It’s biased."],
+["F1", "Fair point. What about the university study on sound levels?"],
+["M1", "I tried to read it, but it’s full of acoustic engineering and equations. It’s too technical for us to use properly."],
+["F1", "And finally the company website, where the furniture firm describes its research?"],
+["M1", "Like the newspaper article, it’s mainly trying to sell its products. It’s biased, so let’s leave it out."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–25", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "Why did the students choose noise in offices as their topic?", "options": ["It was on the tutor’s list.", "Priya had worked in an open-plan office.", "There was a lot of research available."], "a": 1},
+{"n": 22, "stem": "What was the main problem with their survey?", "options": ["Very few people replied.", "Some questions were unclear.", "It took too long to complete."], "a": 0},
+{"n": 23, "stem": "What did office workers complain about most?", "options": ["phones ringing", "noisy printers", "other people’s conversations"], "a": 2},
+{"n": 24, "stem": "What will the students do next?", "options": ["repeat the survey", "interview an office manager", "visit several offices"], "a": 1},
+{"n": 25, "stem": "What does Jack think about the recommendation on headphones?", "options": ["It is too expensive.", "It is well supported by evidence.", "It is not practical."], "a": 2}]},
+{"type": "match", "label": "Matching", "head": "Questions 26–30", "instr": "What do the students say about each source? Choose the correct letter, A–D, next to Questions 26–30. You may use any letter more than once.", "options": [["A", "useful and up to date"], ["B", "interesting but out of date"], ["C", "too technical"], ["D", "biased"]], "items": [
+{"n": 26, "stem": "the government report", "a": "A"},
+{"n": 27, "stem": "the book on office architecture", "a": "B"},
+{"n": 28, "stem": "the newspaper article", "a": "D"},
+{"n": 29, "stem": "the university study", "a": "C"},
+{"n": 30, "stem": "the company website", "a": "D"}]}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about bioluminescence, the light produced by living things.", "names": {"M2": "Lecturer"},
+"script": [
+["M2", "This morning we’re looking at bioluminescence: light that is produced by living organisms. On land, the most familiar example is the firefly, but the great majority of light-producing species live in the sea."],
+["M2", "How is the light made? In almost all cases it comes from a chemical reaction. A molecule called luciferin reacts with oxygen, and this reaction is speeded up by an enzyme called luciferase. The energy is released as light rather than heat, which is why it is sometimes called cold light."],
+["M2", "In the ocean, most bioluminescence is blue. That’s not an accident: blue light travels further through seawater than other colours, so it is the most useful colour for animals that want to be seen."],
+["M2", "Just how common is it? A study that analysed years of video from deep-sea surveys off California found that about seventy-six percent of the animals they observed could produce light. So in the deep ocean, glowing is the rule rather than the exception."],
+["M2", "Why do animals do it? One important use is defence. Some tiny plankton flash when they are disturbed. This works like a burglar alarm: the flash attracts larger predators, which may then attack whatever was trying to eat the plankton."],
+["M2", "Light can also be used to hunt. The best-known example is the anglerfish, which has a kind of fishing rod on its head with a glowing tip. The light isn’t made by the fish itself, but by bacteria that live inside the lure."],
+["M2", "A cleverer trick is called counter-illumination. Animals in the middle depths of the ocean are easy to see from below, because they block the faint light coming down from the surface. So some fish and squid have lights on their belly. By matching the light from above, they hide their silhouette from predators underneath."],
+["M2", "On land, fireflies use their flashes for communication. Each species has its own pattern of flashes, which helps males and females to find mates of the right species."],
+["M2", "Finally, bioluminescence has become a valuable tool for science. The gene for firefly luciferase can be inserted into cells in the laboratory, so that the cells glow. Medical researchers use this, for example, to track the growth of cancer cells in experiments, without having to cut into the tissue."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Bioluminescence</h4><p><b>How light is produced</b></p><ul><li>luciferin reacts with oxygen; the reaction is speeded up by an {{31}}</li><li>most ocean light is {{32}}, because this colour travels furthest in water</li><li>deep-sea survey: about {{33}}% of animals produced light</li></ul><p><b>Uses</b></p><ul><li>defence: plankton flashes act like a burglar {{34}}</li><li>hunting: the anglerfish’s lure glows because of {{35}}</li><li>counter-illumination: lights on the {{36}} hide the animal’s {{37}} from predators below</li><li>fireflies: flash patterns help them find {{38}}</li></ul><p><b>Science</b></p><ul><li>the luciferase {{39}} can be put into cells in the laboratory</li><li>used to follow the growth of {{40}} cells</li></ul>",
+"answers": {"31": ["enzyme"], "32": ["blue"], "33": ["76", "seventy-six"], "34": ["alarm"], "35": ["bacteria"], "36": ["belly"], "37": ["silhouette"], "38": ["mates"], "39": ["gene"], "40": ["cancer"]}}
+]}
+]}
