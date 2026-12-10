@@ -1,0 +1,109 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a man phoning a restaurant to book a meal for a group.", "names": {"F1": "Restaurant", "M1": "Man"},
+"script": [
+["F1", "Good afternoon, The Olive Tree restaurant."],
+["M1", "Hello. I’d like to book a table for a group from my office. It’s an end-of-year meal."],
+["F1", "Lovely. What date were you thinking of?"],
+["M1", "Friday the fourteenth of November, if possible."],
+["F1", "I’m sorry, we’re fully booked that night. Could you do the following Friday, the twenty-first?"],
+["M1", "Let me check. Yes, the twenty-first is fine."],
+["F1", "And how many people?"],
+["M1", "There will be eighteen of us. Possibly twenty, but let’s say eighteen for now."],
+["F1", "Eighteen. And what time would you like to arrive?"],
+["M1", "About half past seven."],
+["F1", "Seven thirty. For a group that size, I’d suggest our private room. It’s called the Garden Room, because it looks out over our courtyard garden."],
+["M1", "That sounds perfect."],
+["F1", "For groups of more than twelve, we ask people to choose from a set menu. It’s three courses for thirty-two pounds per person."],
+["M1", "That’s fine. Do you have vegetarian options?"],
+["F1", "Yes, there’s a vegetarian choice for every course. How many vegetarians will there be?"],
+["M1", "Three, I think. Oh, and one of my colleagues can’t eat nuts. It’s a serious allergy."],
+["F1", "Thank you for telling me. I’ll make sure the chef knows. To confirm the booking, we ask for a deposit of one hundred pounds."],
+["M1", "No problem. Can I have the booking in my name? It’s Whitlock. W, H, I, T, L, O, C, K."],
+["F1", "Thank you, Mr Whitlock. Is there anything else you’d like to know?"],
+["M1", "Is it easy to park near the restaurant?"],
+["F1", "Yes, there’s free parking behind the restaurant after six o’clock."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>The Olive Tree: group booking</h4><p>Date: Friday {{1}} November</p><p>Number of guests: {{2}}</p><p>Arrival time: {{3}} p.m.</p><p>Room: the {{4}} Room</p><p>Set menu: £{{5}} per person</p><p>Number of vegetarians: {{6}}</p><p>One guest is allergic to {{7}}</p><p>Deposit: £{{8}}</p><p>Name: {{9}}</p><p>Free {{10}} behind the restaurant after 6 p.m.</p>",
+"answers": {"1": ["21", "21st", "twenty-first"], "2": ["18", "eighteen"], "3": ["7.30", "7:30", "seven thirty"], "4": ["Garden"], "5": ["32", "thirty-two"], "6": ["3", "three"], "7": ["nuts"], "8": ["100", "one hundred"], "9": ["Whitlock"], "10": ["parking"]}}
+]},
+{"title": "Part 2", "intro": "You will hear a ranger talking to visitors at the start of a day in a national park.", "names": {"F2": "Ranger"},
+"script": [
+["F2", "Good morning, everyone, and welcome to Glen Arden National Park. I’m one of the rangers here, and I’d like to give you some information before you set off."],
+["F2", "First, the weather. Conditions in the mountains can change very quickly, so even if it’s sunny now, please carry warm and waterproof clothing. The forecast today is for rain in the afternoon, so I’d recommend doing longer walks in the morning."],
+["F2", "Mobile phone signal is poor in most of the park, so please tell someone your route before you leave. You can also write it in the book at the visitor centre."],
+["F2", "The park has several marked trails. The Lochside Trail is the easiest. It’s flat and has a smooth surface, so it’s suitable for wheelchairs and pushchairs."],
+["F2", "The Waterfall Trail takes you to the park’s highest waterfall. It’s beautiful, but the path near the falls can be slippery after rain, so please take care."],
+["F2", "The Forest Trail goes through ancient woodland. It’s the best place to see red squirrels, especially early in the morning."],
+["F2", "The Ridge Trail is the most challenging. It climbs to the top of Ben Arden, and it’s only recommended for experienced walkers with proper boots. It takes around six hours."],
+["F2", "Finally, the Heritage Trail passes the ruins of a village that was abandoned in the nineteenth century. Information boards explain the history of the people who lived there."],
+["F2", "A few rules. Please keep dogs on a lead, because there are sheep and ground-nesting birds. Fires are not allowed anywhere in the park. And please take all your litter home with you, as there are no bins on the trails."],
+["F2", "The visitor centre café is open until five, and our guided walk with a ranger leaves from the centre at two o’clock every day. It’s free, but please book at the desk."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 11–14", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 11, "stem": "Why does the ranger recommend doing long walks in the morning?", "options": ["It will be very hot later.", "Rain is expected in the afternoon.", "The trails close early."], "a": 1},
+{"n": 12, "stem": "Visitors should tell someone their route because", "options": ["phone signal is poor.", "it is required by law.", "rangers check every walker."], "a": 0},
+{"n": 13, "stem": "Why must dogs be kept on a lead?", "options": ["There are sheep and nesting birds.", "Some trails are dangerous.", "Other visitors are afraid of dogs."], "a": 0},
+{"n": 14, "stem": "Visitors must take their litter home because", "options": ["bins attract animals.", "there are no bins on the trails.", "litter collection is expensive."], "a": 1}]},
+{"type": "match", "label": "Matching", "head": "Questions 15–19", "instr": "What does the ranger say about each trail? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 15–19.", "options": [["A", "suitable for wheelchairs"], ["B", "can be slippery after rain"], ["C", "good for seeing wildlife"], ["D", "only for experienced walkers"], ["E", "has information about the past"], ["F", "is closed in winter"], ["G", "has a café at the end"]], "items": [
+{"n": 15, "stem": "the Lochside Trail", "a": "A"},
+{"n": 16, "stem": "the Waterfall Trail", "a": "B"},
+{"n": 17, "stem": "the Forest Trail", "a": "C"},
+{"n": 18, "stem": "the Ridge Trail", "a": "D"},
+{"n": 19, "stem": "the Heritage Trail", "a": "E"}]},
+{"type": "mc", "label": "Multiple choice", "head": "Question 20", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 20, "stem": "When does the guided walk leave?", "options": ["at 10 a.m.", "at 2 p.m.", "at 5 p.m."], "a": 1}]}
+]},
+{"title": "Part 3", "intro": "You will hear two design students, Mia and Sam, discussing their project with their tutor, Dr Price.", "names": {"F1": "Mia", "M1": "Sam", "M2": "Dr Price"},
+"script": [
+["M2", "So, Mia and Sam, your project is to design a chair made from recycled materials. How far have you got?"],
+["F1", "We’ve done a lot of research, and we’ve chosen our materials. We’re going to make the seat from recycled plastic bottles."],
+["M2", "Why plastic bottles?"],
+["M1", "They’re easy to get, because the university recycling centre has tonnes of them, and when they’re melted and pressed, the plastic is strong and waterproof. So the chair could be used outdoors."],
+["M2", "Good. And what about the legs?"],
+["F1", "We looked at several options. First we considered old scaffolding poles, but they’re too heavy. The chair would be impossible to move."],
+["M2", "What else?"],
+["M1", "Cardboard tubes from carpet shops. They’re surprisingly strong, but they’re not waterproof, so they don’t suit an outdoor chair."],
+["F1", "Then we thought of wood from old pallets. It’s cheap and strong, but we’d need to treat it against rot, and some pallets contain chemicals, so it might not be safe."],
+["M1", "In the end, we chose aluminium from old bicycle frames. It’s light, strong and doesn’t rust, and a local bike shop has offered to give us frames they can’t repair."],
+["M2", "Excellent choice. And how will you join the seat to the legs?"],
+["F1", "We wanted to avoid glue, because it makes the chair harder to recycle again later. So we’ll use bolts, which can be removed."],
+["M2", "Very good thinking. Designing for recycling is important. Have you thought about who the chair is for?"],
+["M1", "Mainly cafes and restaurants with outdoor seating. They need chairs that are light, stackable and weatherproof."],
+["M2", "And the next step?"],
+["F1", "We’ll build a small model first, at one-fifth of the real size, to test the design. Then, if it works, we’ll make a full-size prototype."],
+["M2", "Good. Remember that the exhibition of final projects is in June, and you’ll need to present your chair to a panel that includes two professional designers."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–25", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "Why did the students choose plastic bottles for the seat?", "options": ["They are easy to obtain and become strong and waterproof.", "They are the cheapest material available.", "Their tutor suggested them."], "a": 0},
+{"n": 22, "stem": "Why will they use bolts instead of glue?", "options": ["Bolts are cheaper.", "Bolts make the chair easier to recycle.", "Glue does not stick to plastic."], "a": 1},
+{"n": 23, "stem": "Who is the chair mainly designed for?", "options": ["schools", "private homes", "cafés and restaurants"], "a": 2},
+{"n": 24, "stem": "What size will the first model be?", "options": ["one-fifth of full size", "half of full size", "full size"], "a": 0},
+{"n": 25, "stem": "Who will be on the panel at the exhibition?", "options": ["other students", "professional designers", "restaurant owners"], "a": 1}]},
+{"type": "match", "label": "Matching", "head": "Questions 26–29", "instr": "Why was each material rejected or chosen for the legs? Choose the correct letter, A–E, next to Questions 26–29.", "options": [["A", "too heavy"], ["B", "not waterproof"], ["C", "might not be safe"], ["D", "light, strong and does not rust"], ["E", "too expensive"]], "items": [
+{"n": 26, "stem": "scaffolding poles", "a": "A"},
+{"n": 27, "stem": "cardboard tubes", "a": "B"},
+{"n": 28, "stem": "wood from pallets", "a": "C"},
+{"n": 29, "stem": "bicycle frames", "a": "D"}]},
+{"type": "gap", "label": "Sentence completion", "head": "Question 30", "instr": "Complete the sentence below. Write ONE WORD ONLY for the answer.",
+"html": "<p>30. The exhibition of final projects takes place in {{30}}.</p>",
+"answers": {"30": ["June"]}}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about ocean tides.", "names": {"F3": "Lecturer"},
+"script": [
+["F3", "Today’s lecture is about tides, the regular rise and fall of the sea that happens on most coasts about twice a day."],
+["F3", "Tides are caused mainly by the gravity of the moon. The moon pulls on the whole Earth, but it pulls more strongly on the side nearest to it. This creates a bulge of water on the side facing the moon. A second bulge forms on the opposite side of the Earth, where the moon’s pull is weakest. As the Earth turns, each coast passes through both bulges, which is why most places have two high tides a day."],
+["F3", "The sun also affects the tides, although its effect is less than half that of the moon. When the sun and moon are in line, at new moon and full moon, their pulls combine, and the difference between high and low tide is greatest. These are called spring tides, although they have nothing to do with the season. When the sun and moon are at right angles to each other, their effects partly cancel out, producing smaller tides, which are called neap tides."],
+["F3", "The size of the tide also depends on the shape of the coastline. In the open ocean, the difference between high and low water is often less than a metre. But in some bays and estuaries, the water is funnelled into a narrow space and the range becomes enormous. The largest tidal range in the world is found in the Bay of Fundy in Canada, where the water can rise and fall by around sixteen metres."],
+["F3", "Because tides are so predictable, they are an attractive source of energy. The first large tidal power station was built across the estuary of the River Rance in France and opened in nineteen sixty-six. It is still working today. The largest station now operating is in South Korea. Tidal power has never become widespread, though, mainly because suitable sites are rare and the barriers are very expensive to build and can harm the environment."],
+["F3", "Finally, a remarkable effect. The friction of the tides moving over the sea floor acts like a brake on the Earth, gradually slowing its rotation, so the day is getting very slightly longer. At the same time, the moon is slowly moving away from the Earth, at a rate of about three point eight centimetres a year. Scientists have measured this precisely by bouncing lasers off mirrors left on the moon by astronauts."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Ocean tides</h4><p><b>Causes</b></p><ul><li>mainly the gravity of the {{31}}</li><li>two {{32}} of water form on opposite sides of the Earth</li><li>the sun’s effect is less than {{33}} that of the moon</li><li>{{34}} tides: sun and moon in line, largest range</li><li>{{35}} tides: sun and moon at right angles</li></ul><p><b>Tidal range</b></p><ul><li>largest range in the Bay of {{36}}: about 16 metres</li></ul><p><b>Tidal power</b></p><ul><li>first large station in {{37}}, opened in 1966</li><li>not widespread: barriers are expensive and suitable sites are {{38}}</li></ul><p><b>Long-term effects</b></p><ul><li>tidal friction slows the Earth’s {{39}}</li><li>the moon moves away by about 3.8 {{40}} a year</li></ul>",
+"answers": {"31": ["moon"], "32": ["bulges"], "33": ["half"], "34": ["spring"], "35": ["neap"], "36": ["Fundy"], "37": ["France"], "38": ["rare"], "39": ["rotation"], "40": ["centimetres", "centimeters", "cm"]}}
+]}
+]}
