@@ -1,0 +1,101 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a woman asking about renting an allotment, a small piece of land for growing vegetables.", "names": {"M1": "Allotment officer", "F1": "Woman"},
+"script": [
+["M1", "Hello, Greenfield Allotments, Tony speaking."],
+["F1", "Hi. I’d like to apply for an allotment, please."],
+["M1", "Certainly. Can I take your name first?"],
+["F1", "Jessica Wakeham. W, A, K, E, H, A, M."],
+["M1", "Thank you, Jessica. We have two sizes of plot. A full plot is about two hundred and fifty square metres, and a half plot is half that. Which would you prefer?"],
+["F1", "I’ve never had one before, so I think a half plot is safer."],
+["M1", "Very sensible. A full plot is eighty pounds a year, and a half plot is forty-five."],
+["F1", "Forty-five, fine. Is there a waiting list?"],
+["M1", "There is. For full plots it can be over a year, but half plots come up more often. I’d expect you to wait about three months."],
+["F1", "That’s not too bad. Is there anything I need to do before I start?"],
+["M1", "All new members come to an induction session. We hold them on the first Saturday of every month, at ten in the morning. We show you round and explain the rules."],
+["F1", "OK. What about tools?"],
+["M1", "There’s a shared shed with basic tools. You get a key when you join, and we ask for a deposit of ten pounds for the key, which you get back when you leave."],
+["F1", "And water? Is there a tap on each plot?"],
+["M1", "No, there’s one tap for the whole site. It’s near the gate, so you’ll need watering cans. Hoses aren’t allowed."],
+["F1", "Right. Are there any other rules I should know about?"],
+["M1", "The main ones are that bonfires are not allowed, because of complaints from the neighbours, and that you must keep at least seventy-five percent of the plot cultivated. If a plot is left empty for too long, we offer it to someone else."],
+["F1", "That seems fair. And if I have a problem, who should I contact? You?"],
+["M1", "I deal with applications, but once you have a plot, any problems go to the site secretary. Her details will be in your welcome pack."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Greenfield Allotments: application notes</h4><p>Name: Jessica {{1}}</p><p>Plot size wanted: {{2}} plot</p><p>Rent per year: £{{3}}</p><p>Expected wait: about {{4}} months</p><p>Induction: first {{5}} of every month, 10 a.m.</p><p>Deposit for shed key: £{{6}}</p><p>Water: one tap near the {{7}}</p><p>Rules: no {{8}}; at least {{9}}% of the plot must be cultivated</p><p>Problems: contact the site {{10}}</p>",
+"answers": {"1": ["Wakeham"], "2": ["half"], "3": ["45"], "4": ["3", "three"], "5": ["Saturday"], "6": ["10", "ten"], "7": ["gate"], "8": ["bonfires"], "9": ["75", "seventy-five"], "10": ["secretary"]}}
+]},
+{"title": "Part 2", "intro": "You will hear a city transport officer talking about a new bike-share scheme.", "names": {"M2": "Transport officer"},
+"script": [
+["M2", "Good evening, everyone, and thank you for coming to hear about CityCycle, our new bike-share scheme, which starts next month."],
+["M2", "The idea is simple. There will be docking stations across the city where you can pick up a bike and return it at any other station. At the start there will be forty stations and four hundred bikes. We had planned to begin with more, but the supplier couldn’t deliver them all in time, so the rest will follow in the spring."],
+["M2", "Many people have asked whether the bikes are electric. A third of them are. They’re heavier, but they make the hills around the university much easier."],
+["M2", "To use the scheme, you’ll need to download our app. We considered using cards as well, but the app lets you see in real time how many bikes are available at each station, which was the feature people wanted most in our survey."],
+["M2", "Now, prices. A single journey costs one pound fifty for the first thirty minutes. After that, there’s a charge of fifty pence for every extra fifteen minutes. If you cycle regularly, an annual membership is much better value. It costs ninety pounds and gives you unlimited journeys of up to forty-five minutes."],
+["M2", "Students and people over sixty-five can get a discount of thirty percent on annual membership. You’ll need to upload proof of your status in the app."],
+["M2", "A few rules. Riders must be at least sixteen years old. Helmets are not provided, but we strongly recommend that you wear one, and local bike shops are offering ten percent off helmets to CityCycle members."],
+["M2", "If a bike is damaged, please report it in the app before you ride. Each bike has a number on the back mudguard, and you just type that in. If you don’t return a bike within twenty-four hours, it’s treated as stolen, and a fee of three hundred pounds is charged."],
+["M2", "Finally, we’re running free cycling lessons for adults who haven’t ridden for years. They take place in the park on Sunday mornings, and you can book them through the app."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 11–14", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 11, "stem": "Why will the scheme start with fewer bikes than planned?", "options": ["There is not enough money.", "The supplier was late.", "There are not enough stations."], "a": 1},
+{"n": 12, "stem": "What proportion of the bikes are electric?", "options": ["a quarter", "a third", "a half"], "a": 1},
+{"n": 13, "stem": "Why was an app chosen to run the scheme?", "options": ["It shows how many bikes are at each station.", "It is cheaper than cards.", "It is required by the city council."], "a": 0},
+{"n": 14, "stem": "Who can get a discount on annual membership?", "options": ["people who work for the city", "families with children", "students and people over 65"], "a": 2}]},
+{"type": "gap", "label": "Note completion", "head": "Questions 15–20", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>CityCycle: key facts</h4><ul><li>single journey: £1.50 for the first {{15}} minutes</li><li>annual membership: £{{16}}</li><li>minimum age of riders: {{17}}</li><li>members get 10% off {{18}} in local shops</li><li>report damage using the number on the back {{19}}</li><li>free cycling lessons in the park on {{20}} mornings</li></ul>",
+"answers": {"15": ["30", "thirty"], "16": ["90", "ninety"], "17": ["16", "sixteen"], "18": ["helmets"], "19": ["mudguard"], "20": ["Sunday"]}}
+]},
+{"title": "Part 3", "intro": "You will hear two geography students, Lucy and Omar, planning a field trip to the coast.", "names": {"F1": "Lucy", "M1": "Omar"},
+"script": [
+["M1", "So, Lucy, we have three days on the coast for our fieldwork. Shall we work out what to do each day?"],
+["F1", "Yes. I think we should measure the beach profiles on the first day. The tide is lowest that morning, so we’ll be able to reach the bottom of the beach."],
+["M1", "Good point. And the visitor survey? Weekends are busiest, so it would be best to do that on Saturday, which is our second day."],
+["F1", "Agreed. Then on the last day we could interview the officer from the coastal protection team. She said Sunday is the only day she’s free."],
+["M1", "Great. What about collecting the sediment samples?"],
+["F1", "We could do those on the first day as well, at the same points where we measure the profiles. That saves walking."],
+["M1", "Makes sense. And photographing the sea wall?"],
+["F1", "Let’s do that on the last day, after the interview, so we can ask her which parts are damaged and photograph those."],
+["M1", "And sketching the cliffs? The light is best in the afternoon, so maybe Saturday afternoon, once the survey is finished."],
+["F1", "Yes, day two. Now, there are some other decisions. How many people should we try to survey?"],
+["M1", "Our tutor said fifty is the minimum for the results to mean anything. I’d aim for eighty, in case some forms aren’t complete."],
+["F1", "Eighty, then. What about safety? I’m a bit worried about the cliffs."],
+["M1", "The main danger isn’t the cliffs, actually, it’s the tide. It comes in very fast on that beach, so we must check the tide times every day and never work alone."],
+["F1", "Fine. And how will we get there? The train is expensive."],
+["M1", "My cousin can lend us his car, but neither of us has insurance for it. I think the coach is the best option. It’s cheap, and it stops right in the town."],
+["F1", "OK, the coach. Last question: where should we stay? The campsite is cheapest."],
+["M1", "But we’ll have a lot of equipment, and it might rain. The youth hostel costs a bit more, but it has a room where we can dry things and work in the evenings."],
+["F1", "You’re right. Let’s book the hostel."]
+],
+"groups": [
+{"type": "match", "label": "Matching", "head": "Questions 21–26", "instr": "On which day will the students do each activity? Write the correct letter, A, B or C, next to Questions 21–26.", "options": [["A", "Day 1 (Friday)"], ["B", "Day 2 (Saturday)"], ["C", "Day 3 (Sunday)"]], "items": [
+{"n": 21, "stem": "measuring beach profiles", "a": "A"},
+{"n": 22, "stem": "the visitor survey", "a": "B"},
+{"n": 23, "stem": "the interview with the coastal officer", "a": "C"},
+{"n": 24, "stem": "collecting sediment samples", "a": "A"},
+{"n": 25, "stem": "photographing the sea wall", "a": "C"},
+{"n": 26, "stem": "sketching the cliffs", "a": "B"}]},
+{"type": "mc", "label": "Multiple choice", "head": "Questions 27–30", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 27, "stem": "How many people will the students try to survey?", "options": ["fifty", "sixty", "eighty"], "a": 2},
+{"n": 28, "stem": "According to Omar, the main danger on the beach is", "options": ["falling rocks from the cliffs.", "the speed of the incoming tide.", "slippery rocks."], "a": 1},
+{"n": 29, "stem": "How will the students travel to the coast?", "options": ["by train", "by car", "by coach"], "a": 2},
+{"n": 30, "stem": "Why do they choose the youth hostel?", "options": ["It is the cheapest option.", "It has space to dry things and work.", "It is close to the beach."], "a": 1}]}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about how tea became Britain’s national drink.", "names": {"M3": "Lecturer"},
+"script": [
+["M3", "Tea is so closely linked with Britain that it’s easy to forget it was once an exotic luxury. Today I’ll trace how that changed."],
+["M3", "Tea first arrived in Britain in the middle of the seventeenth century, brought by Dutch and English traders from China. At first it was sold in London coffee houses as a kind of medicine. It became fashionable after the Portuguese princess Catherine of Braganza married King Charles the Second in sixteen sixty-two. She was already a tea drinker, and the habit spread among the wealthy people at court."],
+["M3", "For more than a century, however, tea was very expensive, mainly because the government taxed it heavily. By the seventeen-seventies, the tax was well over one hundred percent of the price. The result was smuggling on a huge scale. Gangs brought tea secretly from the continent, and it’s been estimated that more tea entered the country illegally than legally."],
+["M3", "The turning point came in seventeen eighty-four, when the government cut the tax to just twelve and a half percent. Almost overnight, smuggling stopped being profitable, and legal tea became affordable for ordinary families. Tea, usually with milk and sugar, became the everyday drink of working people."],
+["M3", "There was still a problem: almost all the tea came from China, and Britain had to pay for it, largely in silver. So the British looked for a way to grow tea in their own colonies. In the eighteen-thirties, a native tea plant was identified in Assam, in north-east India, and plantations were established there."],
+["M3", "Then, between eighteen forty-eight and eighteen fifty-one, a Scottish plant collector called Robert Fortune travelled in disguise through parts of China, where foreigners were not allowed, and secretly obtained thousands of tea plants and seeds, along with knowledge of how tea was processed. These were sent to the Himalayan region of India. By the end of the century, India and Ceylon, today’s Sri Lanka, had overtaken China as Britain’s main suppliers."],
+["M3", "Finally, a word about afternoon tea. In the eighteen-forties, the evening meal among the upper classes was often served as late as eight o’clock. Anna, the Duchess of Bedford, is said to have started asking for tea and a light meal in the late afternoon to avoid feeling hungry, and she invited friends to join her. The custom quickly became a social occasion."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>How tea came to Britain</h4><p><b>Arrival</b></p><ul><li>mid-1600s: sold in coffee houses as a {{31}}</li><li>became fashionable at court after a royal {{32}} in 1662</li></ul><p><b>Tax and smuggling</b></p><ul><li>1770s: tax over 100%, so {{33}} was widespread</li><li>1784: tax cut to {{34}}%</li><li>tea became the daily drink of {{35}} people</li></ul><p><b>New sources</b></p><ul><li>Britain paid China mainly in {{36}}</li><li>1830s: a native tea plant found in {{37}}</li><li>Robert Fortune travelled in {{38}} and collected plants and seeds</li><li>by 1900, India and {{39}} were the main suppliers</li></ul><p><b>Afternoon tea</b></p><ul><li>began because the evening meal was eaten very late, at about {{40}} o’clock</li></ul>",
+"answers": {"31": ["medicine"], "32": ["marriage", "wedding"], "33": ["smuggling"], "34": ["12.5", "12 1/2"], "35": ["working"], "36": ["silver"], "37": ["Assam"], "38": ["disguise"], "39": ["Ceylon", "Sri Lanka"], "40": ["8", "eight"]}}
+]}
+]}
