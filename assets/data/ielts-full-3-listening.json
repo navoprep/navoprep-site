@@ -1,0 +1,108 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a woman phoning a removal company to arrange a house move.", "names": {"M1": "Removal company", "F1": "Woman"},
+"script": [
+["M1", "Good morning, Swift Removals. How can I help?"],
+["F1", "Hello. I’m moving house next month and I’d like a price for the move."],
+["M1", "Of course. What date are you moving?"],
+["F1", "I was hoping for the eleventh of June, but my new landlord says the flat won’t be ready until the eighteenth, so it’ll be the eighteenth."],
+["M1", "The eighteenth of June. Fine. Where are you moving from?"],
+["F1", "A flat in the town centre. It’s on the fourth floor, and I’m afraid there’s no lift."],
+["M1", "The fourth floor with no lift. We’ll need an extra person, then. How many bedrooms?"],
+["F1", "Just two."],
+["M1", "And are there any very large or heavy items?"],
+["F1", "There’s a piano. It belonged to my grandmother, so it needs to be handled carefully."],
+["M1", "No problem, we move pianos all the time. And the new address?"],
+["F1", "Fourteen Harcourt Street. That’s H, A, R, C, O, U, R, T."],
+["M1", "Thank you. Would you like us to supply packing boxes?"],
+["F1", "Yes, please. I think about twenty would be enough. Actually, I have a lot of books, so let’s say thirty."],
+["M1", "Thirty boxes. Is there parking for a large van at the new address?"],
+["F1", "Not on the street, it’s very narrow. But there’s a yard at the back of the building, and the van can park there."],
+["M1", "That’s helpful. So, based on what you’ve told me, the estimated price is six hundred and forty pounds. That includes the extra person and the boxes."],
+["F1", "And is insurance included?"],
+["M1", "Basic insurance is included. For full cover, which I’d recommend because of the piano, there’s an extra charge of twenty-five pounds."],
+["F1", "Yes, I’ll take the full cover. How do I pay?"],
+["M1", "We ask for a deposit in advance, to confirm the booking, and the rest on the day of the move."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Swift Removals: customer details</h4><p>Date of move: {{1}} June</p><p>Current home: flat on the {{2}} floor, no lift</p><p>Number of bedrooms: {{3}}</p><p>Large item: a {{4}}</p><p>New address: 14 {{5}} Street</p><p>Packing boxes needed: {{6}}</p><p>Van can park in the {{7}} at the back</p><p>Estimated price: £{{8}}</p><p>Full insurance: extra £{{9}}</p><p>Payment: a {{10}} in advance, the rest on the day</p>",
+"answers": {"1": ["18", "18th", "eighteenth"], "2": ["fourth", "4th"], "3": ["2", "two"], "4": ["piano"], "5": ["Harcourt"], "6": ["30", "thirty"], "7": ["yard"], "8": ["640"], "9": ["25"], "10": ["deposit"]}}
+]},
+{"title": "Part 2", "intro": "You will hear a guide talking to visitors at a museum in a former textile mill.", "names": {"M2": "Guide"},
+"script": [
+["M2", "Good morning and welcome to Ashworth Mill. For more than a hundred years, this building produced cotton cloth, and at its busiest about eight hundred people worked here. The mill closed in nineteen seventy-nine, and it has been a museum since nineteen ninety."],
+["M2", "Before you set off, let me explain what you can see in each room. We’re standing in the Engine House. This is where the great steam engine that powered the whole mill still stands, and you can watch it running every hour, on the hour."],
+["M2", "Next door is the Weaving Shed. It’s full of the original looms, and our volunteers will show you how cloth was woven. Be warned: it’s very noisy when the looms are running, so we give out ear protection at the door."],
+["M2", "Upstairs, the Spinning Room has been turned into an exhibition about the lives of the workers. Many of them were children, and you can read their own words about the long hours they worked."],
+["M2", "The Counting House, where the mill owners kept their accounts, is now our shop. It sells cloth that is still woven on our looms, as well as books and gifts."],
+["M2", "And the old Dye House, at the back, is now a workshop where children can try dyeing their own piece of cloth with natural colours from plants. It’s very popular, so book a place at the front desk if you’re interested."],
+["M2", "A few practical points. The tour lasts about ninety minutes, but you’re welcome to stay longer. Photography is allowed everywhere except in the workers’ exhibition, where some of the old photographs are very fragile and flash can damage them."],
+["M2", "The café is open until four, and today’s special is a traditional local pie. If you need to leave bags, there are lockers next to the toilets, and they’re free; you get your coin back."],
+["M2", "Finally, we’re a charity, and we rely on visitors. Entry is free, but if you enjoy your visit, please consider making a donation at the exit. It helps us keep the engine and the looms working."]
+],
+"groups": [
+{"type": "match", "label": "Matching", "head": "Questions 11–15", "instr": "What can visitors do in each part of the mill? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 11–15.", "options": [["A", "see a machine working"], ["B", "learn about workers’ lives"], ["C", "buy cloth made in the mill"], ["D", "have lunch"], ["E", "watch a weaving demonstration"], ["F", "take part in an activity"], ["G", "watch a film"]], "items": [
+{"n": 11, "stem": "the Engine House", "a": "A"},
+{"n": 12, "stem": "the Weaving Shed", "a": "E"},
+{"n": 13, "stem": "the Spinning Room", "a": "B"},
+{"n": 14, "stem": "the Counting House", "a": "C"},
+{"n": 15, "stem": "the Dye House", "a": "F"}]},
+{"type": "mc", "label": "Multiple choice", "head": "Questions 16–20", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 16, "stem": "When did the mill stop producing cloth?", "options": ["1979", "1990", "1900"], "a": 0},
+{"n": 17, "stem": "Visitors are given ear protection because", "options": ["the steam engine is loud.", "the looms make a lot of noise.", "children are working nearby."], "a": 1},
+{"n": 18, "stem": "Photography is not allowed in the workers’ exhibition because", "options": ["the photographs belong to a private collection.", "it disturbs other visitors.", "flash can damage old photographs."], "a": 2},
+{"n": 19, "stem": "What does the guide say about the lockers?", "options": ["They are free to use.", "They are next to the café.", "They must be booked in advance."], "a": 0},
+{"n": 20, "stem": "How does the museum pay for its work?", "options": ["with entry tickets", "with donations from visitors", "with money from the shop only"], "a": 1}]}
+]},
+{"title": "Part 3", "intro": "You will hear a student, Sam, talking to his tutor, Dr Morgan, about his research on sleep and exam performance.", "names": {"F2": "Dr Morgan", "M1": "Sam"},
+"script": [
+["F2", "Come in, Sam. So, how is the sleep project going?"],
+["M1", "Quite well, I think. I’ve finished collecting the data. Sixty students kept a sleep diary for the two weeks before their exams."],
+["F2", "Good. And why did you decide to use diaries rather than the sleep-tracking watches we discussed?"],
+["M1", "I did think about the watches, but the department only had ten, and I wanted a bigger sample. Diaries were the only way to include sixty people."],
+["F2", "That’s a sensible reason. Diaries have their weaknesses, of course. People don’t always remember accurately."],
+["M1", "Yes, I’ll mention that. The main finding is that students who slept less than six hours a night in the exam period got lower marks, on average."],
+["F2", "Was that what you expected?"],
+["M1", "Partly. What I didn’t expect was that the night before the exam made very little difference. It was the pattern over the whole two weeks that mattered."],
+["F2", "That’s interesting, and it fits some published research. Now, your introduction. I felt it was rather long."],
+["M1", "Should I cut the section on the history of sleep research?"],
+["F2", "Yes. It’s well written, but it isn’t really relevant to your question. Keep the part about student lifestyles, though; that’s essential."],
+["M1", "OK. What about the graphs? I wasn’t sure if there were too many."],
+["F2", "The number is fine, but they need clearer labels. At the moment I can’t always tell which line is which."],
+["M1", "I’ll fix that. And for the next stage, I’m planning to follow the process we talked about. First, I’ll enter all the diary data into a spreadsheet."],
+["F2", "Then?"],
+["M1", "Then I’ll check it for errors, for example people who wrote impossible times, and remove them."],
+["F2", "Good. After that?"],
+["M1", "After that I’ll compare the average marks of the short sleepers and the long sleepers, using the statistics software."],
+["F2", "And then interpret the results. Make sure you discuss other factors too. For example, students who sleep less might also drink more coffee or have part-time jobs."],
+["M1", "Right, I’ll add a section on other factors. And finally I’ll write the conclusion and send you the full draft by the end of the month."],
+["F2", "Perfect. I look forward to reading it."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–25", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "Why did Sam use sleep diaries?", "options": ["They are more accurate than watches.", "They allowed him to include more students.", "His tutor recommended them."], "a": 1},
+{"n": 22, "stem": "What surprised Sam about his results?", "options": ["Students who slept less got lower marks.", "Most students slept more than six hours.", "The night before the exam had little effect."], "a": 2},
+{"n": 23, "stem": "What does Dr Morgan say about the introduction?", "options": ["The history section should be removed.", "The section on lifestyles should be shorter.", "It needs more references."], "a": 0},
+{"n": 24, "stem": "What is the problem with Sam’s graphs?", "options": ["There are too many of them.", "Their labels are not clear.", "They show the wrong data."], "a": 1},
+{"n": 25, "stem": "Dr Morgan says students who sleep less might also", "options": ["drink more coffee.", "study for longer.", "take fewer exams."], "a": 0}]},
+{"type": "gap", "label": "Flow-chart completion", "head": "Questions 26–30", "instr": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.",
+"html": "<h4>Sam’s next steps</h4><p>Enter the diary data into a {{26}}</p><p>↓</p><p>Check the data and remove {{27}}</p><p>↓</p><p>Compare the average {{28}} of short and long sleepers</p><p>↓</p><p>Interpret the results, including a section on other {{29}}</p><p>↓</p><p>Write the {{30}} and send the full draft</p>",
+"answers": {"26": ["spreadsheet"], "27": ["errors"], "28": ["marks"], "29": ["factors"], "30": ["conclusion"]}}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about the early history of the London Underground.", "names": {"F3": "Lecturer"},
+"script": [
+["F3", "Today’s lecture is about the world’s first underground railway, in London. By the middle of the nineteenth century, London’s streets were badly congested. Several large railway stations had been built around the edge of the city, but passengers then had to cross the centre by horse-drawn bus or on foot."],
+["F3", "The solution was the Metropolitan Railway, which opened in January eighteen sixty-three. It ran for about six kilometres between Paddington and Farringdon, and on its first day it carried around thirty-eight thousand passengers."],
+["F3", "It was built using a method called cut and cover. Workers dug a deep trench along the line of an existing street, built the tunnel inside it, and then covered it over again. This was fairly cheap, but it caused enormous disruption to the streets above while the work was going on."],
+["F3", "Perhaps surprisingly, the trains were pulled by steam locomotives. The engines were designed to reduce smoke, but the tunnels were still full of fumes, and the stations had openings to the sky to let the smoke escape."],
+["F3", "The next big step was the deep tube. Instead of digging from the surface, engineers used a tunnelling shield, a strong metal frame that protected the workers as they dug forward through the clay deep under the city. Because these tunnels were so deep, steam engines could not be used, and in eighteen ninety the first deep line opened using electric trains."],
+["F3", "As the network grew, it became difficult for passengers to understand. Early maps showed the lines in their true geographical positions, so the central area was crowded and the outer stations were spread far apart."],
+["F3", "In nineteen thirty-one, an engineering draughtsman called Harry Beck designed a new kind of map in his spare time. He realised that passengers did not need to know exact distances, only the order of the stations and where to change trains. Influenced by the electrical circuit diagrams he drew at work, he used only straight lines at fixed angles and spaced the stations evenly."],
+["F3", "The transport authority was doubtful at first, but it printed a small trial version in nineteen thirty-three, and passengers loved it. Beck’s diagram became the model for transport maps all over the world."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>The early London Underground</h4><p><b>The problem</b></p><ul><li>streets were very {{31}}; stations were at the edge of the city</li></ul><p><b>Metropolitan Railway, 1863</b></p><ul><li>about {{32}} kilometres long</li><li>built by cut and cover: a {{33}} was dug along a street</li><li>this method was cheap but caused {{34}} above ground</li><li>trains pulled by {{35}} locomotives; stations had openings to let out smoke</li></ul><p><b>Deep tube</b></p><ul><li>a tunnelling {{36}} protected workers digging through clay</li><li>1890: first deep line used {{37}} trains</li></ul><p><b>Harry Beck’s map</b></p><ul><li>passengers only needed the order of stations and where to {{38}}</li><li>based on the circuit {{39}} he drew at work</li><li>trial version printed in {{40}}</li></ul>",
+"answers": {"31": ["congested"], "32": ["6", "six"], "33": ["trench"], "34": ["disruption"], "35": ["steam"], "36": ["shield"], "37": ["electric"], "38": ["change"], "39": ["diagrams"], "40": ["1933"]}}
+]}
+]}
