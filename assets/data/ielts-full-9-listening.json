@@ -1,0 +1,103 @@
+{"name": "Listening", "kind": "listening", "minutes": 40, "note": "Four parts, 40 questions. Each recording plays once.", "parts": [
+{"title": "Part 1", "intro": "You will hear a woman phoning a letting agency to report problems in her flat.", "names": {"M1": "Letting agent", "F1": "Woman"},
+"script": [
+["M1", "Good morning, Hartley Lettings. How can I help?"],
+["F1", "Hello. I rent a flat through you, and I need to report a couple of problems."],
+["M1", "Of course. Can I start with your name?"],
+["F1", "Sarah Thornbury. That’s T, H, O, R, N, B, U, R, Y."],
+["M1", "Thank you. And the address?"],
+["F1", "Flat twelve, twenty Ferrier Street. Ferrier is F, E, R, R, I, E, R."],
+["M1", "Got it. What’s the main problem?"],
+["F1", "The shower is leaking. Water is coming out from behind the wall, and there’s a damp patch on the ceiling of the flat downstairs."],
+["M1", "That needs to be looked at quickly. When did it start?"],
+["F1", "I first noticed it about three days ago. At first I thought it was just a drip, but it’s getting worse."],
+["M1", "And you mentioned a second problem?"],
+["F1", "Yes. The lock on the bedroom window is broken. I can’t close the window properly, which worries me at night."],
+["M1", "The lock on the bedroom window. I’ll ask the plumber to bring someone who can fix that too. When would be a good time for them to come?"],
+["F1", "I work most days, but I’m at home on Thursday afternoon."],
+["M1", "Thursday afternoon should be possible. If you’re delayed, is there another way they can get in?"],
+["F1", "Yes, my neighbour has a spare key. She’s retired, so she’s nearly always in."],
+["M1", "Great, I’ll note that your neighbour has a key. And what’s the best way to contact you? By phone?"],
+["F1", "I can’t take calls at work, so a text is best."],
+["M1", "Fine, we’ll send you a text to confirm the time."]
+],
+"groups": [
+{"type": "gap", "label": "Form completion", "head": "Questions 1–10", "instr": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Repair request</h4><p>Tenant: Sarah {{1}}</p><p>Address: Flat {{2}}, 20 {{3}} Street</p><p>Main problem: the {{4}} is leaking</p><p>Started about {{5}} days ago</p><p>Second problem: broken {{6}} on the {{7}} window</p><p>Best time for a visit: Thursday {{8}}</p><p>A spare key is held by her {{9}}</p><p>Contact by {{10}}</p>",
+"answers": {"1": ["Thornbury"], "2": ["12", "twelve"], "3": ["Ferrier"], "4": ["shower"], "5": ["3", "three"], "6": ["lock"], "7": ["bedroom"], "8": ["afternoon"], "9": ["neighbour", "neighbor"], "10": ["text"]}}
+]},
+{"title": "Part 2", "intro": "You will hear a guide speaking to passengers at the start of a river boat tour.", "names": {"M2": "Guide"},
+"script": [
+["M2", "Good afternoon, ladies and gentlemen, and welcome aboard the Kingfisher. Our trip today will take about an hour and a half, and we’ll travel downstream to the old harbour before turning back."],
+["M2", "Before we set off, a few safety points. Life jackets are stored under your seats. Please stay seated while the boat is moving, and keep children away from the edge. The toilets are at the back of the boat, and drinks are available from the small bar at the front."],
+["M2", "Our first sight, on your left, is the Old Mill. It was built in seventeen eighty to grind corn, and it worked until nineteen fifty. Today it has been turned into flats, but the great water wheel has been kept."],
+["M2", "Next, under the boat, is Kings Bridge. It’s the oldest bridge in the city, built of stone in the fourteenth century. Notice how low the arches are; we only just fit underneath when the river is high."],
+["M2", "On the right you’ll see the Customs House, a grand building where taxes were once collected on goods arriving by ship. Since last year it has been the city’s maritime museum."],
+["M2", "A little further on is Heron Island. Nobody lives there, and it’s a nature reserve, so landing is not allowed. If you’re lucky, you’ll see the herons that give it its name nesting in the trees."],
+["M2", "Finally we reach the old harbour, where the great sailing ships once unloaded tea and spices. The warehouses here have been converted into restaurants and shops, and on Saturdays there’s a large food market."],
+["M2", "A few more things before we go. Photography is welcome everywhere, but please don’t use flash near the island, as it disturbs the birds. If you’ve enjoyed the trip, we also run evening cruises in the summer, which include dinner. Tickets are available at the ticket office on the quay, and there’s a ten percent discount if you book online."]
+],
+"groups": [
+{"type": "match", "label": "Matching", "head": "Questions 11–15", "instr": "What does the guide say about each place? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 11–15.", "options": [["A", "It is now a museum."], ["B", "Visitors are not allowed to land there."], ["C", "It now contains homes."], ["D", "It has a weekly market."], ["E", "It is the oldest of its kind in the city."], ["F", "It is closed for repairs."], ["G", "It was built in the twentieth century."]], "items": [
+{"n": 11, "stem": "the Old Mill", "a": "C"},
+{"n": 12, "stem": "Kings Bridge", "a": "E"},
+{"n": 13, "stem": "the Customs House", "a": "A"},
+{"n": 14, "stem": "Heron Island", "a": "B"},
+{"n": 15, "stem": "the old harbour", "a": "D"}]},
+{"type": "mc", "label": "Multiple choice", "head": "Questions 16–20", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 16, "stem": "How long does the boat trip last?", "options": ["one hour", "an hour and a half", "two hours"], "a": 1},
+{"n": 17, "stem": "Where are the life jackets?", "options": ["under the seats", "at the back of the boat", "next to the bar"], "a": 0},
+{"n": 18, "stem": "Until when did the Old Mill grind corn?", "options": ["1780", "1850", "1950"], "a": 2},
+{"n": 19, "stem": "Passengers are asked not to use flash photography because", "options": ["it disturbs other passengers.", "it disturbs the birds.", "it is dangerous for the driver."], "a": 1},
+{"n": 20, "stem": "How can passengers get a discount on evening cruises?", "options": ["by booking online", "by buying tickets today", "by travelling in a group"], "a": 0}]}
+]},
+{"title": "Part 3", "intro": "You will hear two biology students, Ruth and Kwame, discussing their experiment with their tutor, Dr Ellis.", "names": {"F1": "Ruth", "M1": "Kwame", "F2": "Dr Ellis"},
+"script": [
+["F2", "So, Ruth and Kwame, how is your experiment on light colour and plant growth going?"],
+["F1", "Quite well, I think. We’re growing basil seedlings under three colours of LED light: red, blue and white. We have twenty plants under each colour."],
+["F2", "Why did you choose basil?"],
+["M1", "Mainly because it grows quickly, so we can see results within four weeks. We thought about tomatoes, but they’re too slow."],
+["F2", "Sensible. What have you found so far?"],
+["F1", "The plants under blue light are the shortest, but they have the most leaves and look the healthiest. The ones under red light are the tallest, but they’re thin and weak."],
+["M1", "We were surprised, actually. We expected white light to give the best results, because it contains all the colours, but those plants were only average."],
+["F2", "Interesting. Have there been any problems?"],
+["F1", "In the first week, some plants in the red group dried out, because they were closest to the heater. We’ve moved the trays now."],
+["F2", "Make sure you record that. It could affect your results. How are you measuring growth?"],
+["M1", "We measure the height of each plant every three days, and at the end we’ll weigh them."],
+["F2", "Good, weight is often a better measure than height. Now let’s talk about the final stage. What will you do when the four weeks are up?"],
+["F1", "First, we’ll cut each plant at soil level."],
+["M1", "Then we’ll dry them in the oven in the lab for twenty-four hours, so we can measure the dry weight without the water."],
+["F1", "After that, we’ll weigh each plant on the electronic scales."],
+["F2", "And then?"],
+["M1", "Then we’ll calculate the average weight for each colour and test whether the differences are significant, using the software you showed us."],
+["F1", "And finally, we’ll present the results to the class in week ten."],
+["F2", "Excellent. That’s a clear plan."]
+],
+"groups": [
+{"type": "mc", "label": "Multiple choice", "head": "Questions 21–26", "instr": "Choose the correct letter, A, B or C.", "items": [
+{"n": 21, "stem": "How many plants are grown under each colour of light?", "options": ["ten", "twenty", "thirty"], "a": 1},
+{"n": 22, "stem": "Why did the students choose basil?", "options": ["It grows quickly.", "It is cheap.", "Their tutor suggested it."], "a": 0},
+{"n": 23, "stem": "Which plants have the most leaves?", "options": ["those under red light", "those under blue light", "those under white light"], "a": 1},
+{"n": 24, "stem": "What surprised the students?", "options": ["White light did not give the best results.", "Red light produced the healthiest plants.", "All the plants grew at the same rate."], "a": 0},
+{"n": 25, "stem": "Why did some plants dry out?", "options": ["They were not watered.", "They were near a heater.", "The lights were too strong."], "a": 1},
+{"n": 26, "stem": "How often do the students measure the plants’ height?", "options": ["every day", "every three days", "every week"], "a": 1}]},
+{"type": "gap", "label": "Flow-chart completion", "head": "Questions 27–30", "instr": "Complete the flow-chart below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Final stage of the experiment</h4><p>Cut each plant at {{27}} level</p><p>↓</p><p>Dry the plants in an {{28}} for 24 hours</p><p>↓</p><p>Weigh each plant on electronic scales</p><p>↓</p><p>Calculate the {{29}} weight for each colour</p><p>↓</p><p>Present the results to the class in week {{30}}</p>",
+"answers": {"27": ["soil"], "28": ["oven"], "29": ["average"], "30": ["10", "ten"]}}
+]},
+{"title": "Part 4", "intro": "You will hear part of a lecture about map projections.", "names": {"M3": "Lecturer"},
+"script": [
+["M3", "Today we’re going to look at a problem that every mapmaker faces: how to show the curved surface of the Earth on a flat sheet of paper or a screen. It’s impossible to do this perfectly. Every flat map distorts something, whether it’s shape, area, distance or direction. The method used to transfer the globe onto a flat surface is called a projection."],
+["M3", "The most famous projection was created by the Flemish mapmaker Gerardus Mercator in fifteen sixty-nine. Mercator designed his map for sailors. Its great advantage is that a line of constant compass direction appears as a straight line, so a navigator could draw a line between two ports and follow a single compass bearing."],
+["M3", "However, to achieve this, Mercator had to stretch the map more and more towards the poles. As a result, areas far from the equator look much larger than they really are. Greenland, for example, appears roughly the same size as Africa, although Africa is in fact about fourteen times larger. Europe and North America also look larger compared with countries near the equator."],
+["M3", "For centuries, the Mercator projection was used for world maps in schools and atlases, even though it was never intended for this purpose. Critics argued that it gave a misleading picture of the world, making Europe look more important than it is."],
+["M3", "In the nineteen-seventies, a German historian, Arno Peters, promoted an alternative projection that showed all areas at their correct relative size. This is known as an equal-area projection. The Peters map attracted a lot of attention, but it badly distorts shapes: Africa and South America look long and stretched."],
+["M3", "Many modern atlases now use compromise projections, which do not preserve area or shape perfectly but keep the overall distortion small. One popular example, the Robinson projection, was chosen for its general appearance rather than mathematical properties."],
+["M3", "Interestingly, Mercator has made a comeback online. Most web maps use a version of it, because when you zoom in to a city, streets keep their correct shape and right angles stay right angles. Some online services, though, now switch to a three-dimensional globe when users zoom out to view the whole world, which avoids the old problem of size distortion altogether."]
+],
+"groups": [
+{"type": "gap", "label": "Note completion", "head": "Questions 31–40", "instr": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+"html": "<h4>Map projections</h4><ul><li>every flat map distorts shape, area, distance or {{31}}</li></ul><p><b>Mercator, 1569</b></p><ul><li>designed for {{32}}</li><li>constant compass direction shown as a {{33}} line</li><li>areas far from the {{34}} look too large</li><li>Africa is about {{35}} times larger than Greenland</li><li>critics said it made {{36}} look more important</li></ul><p><b>Alternatives</b></p><ul><li>Peters: an equal-{{37}} projection, but shapes are stretched</li><li>compromise projections keep overall {{38}} small</li></ul><p><b>Online maps</b></p><ul><li>use Mercator because streets keep their correct {{39}}</li><li>some show a three-dimensional {{40}} when zoomed out</li></ul>",
+"answers": {"31": ["direction"], "32": ["sailors"], "33": ["straight"], "34": ["equator"], "35": ["14", "fourteen"], "36": ["Europe"], "37": ["area"], "38": ["distortion"], "39": ["shape"], "40": ["globe"]}}
+]}
+]}
